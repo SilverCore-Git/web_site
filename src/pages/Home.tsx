@@ -16,23 +16,24 @@ export function Home() {
     <>
       {/* HERO: no picture. The headline set very large across the page over the blog covers' grid of dots,
           a few of them lit in violet like LEDs (DotField); the lead, the buttons, four facts at the foot.
+          Every block marked data-calm sits on flat ground: the grid is cut away under it, cell by cell.
           The grounds tried before (grid-pulse, the dot logo) are noted for later. */}
       <section className="hero hero--statement hero--wide" data-enter aria-labelledby="hero-h">
         <DotField />
         <div className="wrap">
           <div className="hero-text hero__in">
             <div>
-              <h1 id="hero-h">Des outils numériques chiffrés, hébergés en France</h1>
-              <p className="hero__lead">
+              <h1 id="hero-h" data-calm="lines">Des outils numériques chiffrés, hébergés en France</h1>
+              <p className="hero__lead" data-calm="lines">
                 Silvercore conçoit des outils pour travailler et échanger sans céder vos données. Tout est chiffré,
                 vos données restent en France, et nous vivons de nos abonnements, pas de la publicité.
               </p>
-              <div className="btn-row">
+              <div className="btn-row" data-calm>
                 <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
                 <a className="btn btn--secondary" href="#engagements">Lire nos engagements</a>
               </div>
             </div>
-            <dl className="hero__facts">
+            <dl className="hero__facts" data-calm>
               <div><dt>Hébergement</dt><dd>En France</dd></div>
               <div><dt>Chiffrement</dt><dd>De bout en bout</dd></div>
               <div><dt>Basés à</dt><dd>Lyon</dd></div>
