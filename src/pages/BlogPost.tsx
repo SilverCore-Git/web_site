@@ -6,8 +6,8 @@ import { BlogService } from '@/src/services/blogService';
 import { formatDate, Arrow } from '@/src/components/ui';
 import { usePageMeta, SITE_URL } from '@/src/seo';
 
-/* AN ARTICLE: the head as on every page of the site (back link, title, standfirst, one line of facts), the
-   cover across the page, then two columns: the contents on the left, held in view while reading, with the
+/* AN ARTICLE: the head as on every page of the site (back link, title, standfirst, one line of facts) with
+   the cover beside it (as the blog page's lead article: text 7 columns, picture 5), then two columns: the contents on the left, held in view while reading, with the
    section being read marked; the text on the right at a reading measure. A signed close, then the home
    page's blog section with the three latest other articles. Phone: one column, no contents. */
 
@@ -117,23 +117,24 @@ function Article({ post, next, sections }: {
     <>
       <article className="section section--page post" aria-labelledby="post-h">
         <div className="wrap">
-          <header className="post-head">
+          <header className={`post-head${post.image ? ' post-head--pic' : ''}`}>
             <a className="post-back" href="/blog"><span className="post-back__arrow" aria-hidden="true"><Arrow /></span>Tous les articles</a>
-            <h1 id="post-h">{fr(post.title)}</h1>
-            <p className="post-head__excerpt">{fr(post.excerpt)}</p>
-            <p className="post-head__facts">
-              <span className="post-card__cat">{post.category}</span>
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              <span>{BlogService.readingMinutes(post)} min de lecture</span>
-            </p>
+            <div className="post-head__text">
+              <h1 id="post-h">{fr(post.title)}</h1>
+              <p className="post-head__excerpt">{fr(post.excerpt)}</p>
+              <p className="post-head__facts">
+                <span className="post-card__cat">{post.category}</span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <span>{BlogService.readingMinutes(post)} min de lecture</span>
+              </p>
+            </div>
+            {post.image && (
+              <figure className="post-cover">
+                <div className="post-pic"><img src={post.image} alt={post.imageAlt ?? ''} width="1600" height="1067" /></div>
+                {post.imageCredit && <figcaption>Photo : <a href={post.imageSource}>{post.imageCredit}</a></figcaption>}
+              </figure>
+            )}
           </header>
-
-          {post.image && (
-            <figure className="post-cover">
-              <div className="post-pic"><img src={post.image} alt={post.imageAlt ?? ''} width="1600" height="1067" /></div>
-              {post.imageCredit && <figcaption>Photo : <a href={post.imageSource}>{post.imageCredit}</a></figcaption>}
-            </figure>
-          )}
 
           <div className="post-layout">
             {sections.length > 1 && (
