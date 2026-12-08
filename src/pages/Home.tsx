@@ -9,8 +9,8 @@ const [note, transfer] = SERVICES;
 const E2E = JSON.stringify({
   layout: 'lanes',
   curve: 'curve',
-  alt: 'Une note ou un fichier est chiffré sur votre appareil, stocké illisible sur nos serveurs, puis déchiffré seulement sur vos appareils et chez les personnes que vous invitez.',
-  input: { label: 'Note ou fichier', icon: 'ui:file-text', meta: 'sur votre appareil' },
+  alt: 'Vos données sont chiffrées sur votre appareil, stockées illisibles sur nos serveurs, puis déchiffrées seulement sur vos appareils et chez les personnes que vous invitez.',
+  input: { label: 'Vos données', icon: 'ui:file-text', meta: 'sur votre appareil' },
   core: { label: 'Chiffré', icon: 'ui:lock' },
   lanes: [
     { label: 'Nos serveurs', icon: 'ui:server', meta: 'illisible', done: true },
@@ -30,11 +30,11 @@ function Cases({ items }: { items: React.ReactNode[] }) {
 
 const HOSTING = JSON.stringify({
   layout: 'hub',
-  alt: 'Silvernote, Silvertransfert, le site et la page d’état tournent tous sur les serveurs de Silvercore, en France.',
+  alt: 'Les données chiffrées, les comptes, le site et la page d’état tournent tous sur les serveurs de Silvercore, en France.',
   center: { label: 'Serveurs Silvercore', icon: '/assets/logo/scoreV2/silvercore_logo.svg' },
   spokes: [
-    { label: 'Silvernote', icon: '/assets/logo/snote/favicon.svg' },
-    { label: 'Silvertransfert', icon: '/assets/logo/stransfert/favicon.png' },
+    { label: 'Données chiffrées', icon: 'ui:file-lock' },
+    { label: 'Comptes', icon: 'ui:users' },
     { label: 'Site et blog', icon: 'ui:globe' },
     { label: 'Page d’état', icon: 'ui:activity' },
   ],
@@ -56,7 +56,7 @@ export function Home() {
               </h1>
               <p className="hero__lead">
                 Silvercore conçoit des services numériques européens et souverains, pensés d’abord pour la sécurité :
-                chiffrés, hébergés sur nos propres serveurs en France, sans pisteurs ni revente.
+                chiffrés, hébergés sur nos serveurs en France, sans pisteurs ni revente.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
@@ -101,10 +101,10 @@ export function Home() {
         <div className="statement__glow" aria-hidden="true"></div>
         <div className="wrap">
           <p className="t-label statement__label">Souveraineté</p>
-          <h2 id="souverainete-h" className="mo-lt__type statement__type">Vos données restent en France</h2>
+          <h2 id="souverainete-h" className="mo-lt__type statement__type">Vos données relèvent du droit européen</h2>
           <p className="t-lead statement__lead">
-            Nos services tournent sur nos propres serveurs, sans dépendre des géants américains ou chinois du cloud.
-            Vous savez où sont vos données et qui y a accès.
+            Une donnée confiée à un cloud américain peut être réclamée par la justice américaine, même stockée en Europe.
+            Les nôtres restent en France, hors des géants américains du cloud.
           </p>
           <a className="link" href="/blog/pourquoi-heberger-en-france">Lire pourquoi nous hébergeons en France</a>
         </div>
@@ -116,24 +116,24 @@ export function Home() {
         <div className="wrap">
           <div className="group">
             <div className="section-head">
-              <h2 id="engagements-h">Nos engagements. <span className="muted">Les mêmes pour tous nos services.</span></h2>
+              <h2 id="engagements-h">Nos engagements. <span className="muted">Ils valent pour tout ce que nous construisons.</span></h2>
             </div>
             <div className="grid">
               <article className="card card--row card--open span-6">
                 <h3>Chiffrer avant de stocker</h3>
-                <p>Ce que vous confiez à nos services est chiffré : de bout en bout dès que c’est possible, sinon dans notre base de données.</p>
+                <p>Ce que vous nous confiez est chiffré : de bout en bout quand c’est techniquement possible, sinon dans nos bases.</p>
                 <Cases items={[
-                  'Dans Silvernote, une note est chiffrée avant d’être enregistrée, même quand vous l’écrivez à plusieurs.',
-                  'Dans Silvertransfert, un envoi part chiffré en AES-256 : sur nos serveurs, ce n’est qu’un bloc illisible.',
+                  'Avec le chiffrement de bout en bout, même nous ne pouvons pas lire vos contenus.',
+                  'Sans lui, vos données sont tout de même chiffrées, jamais stockées en clair.',
                 ]} />
                 <div className="panel"><div className="dg" data-diagram={E2E}></div></div>
               </article>
               <article className="card card--row card--open span-6">
-                <h3>Tout héberger chez nous, en France</h3>
-                <p>Nos services tournent sur nos propres serveurs, pas chez un géant du cloud. Les rares outils externes sont français ou européens.</p>
+                <h3>Garder vos données en France</h3>
+                <p>Nos serveurs sont en France, hors des géants américains ou chinois du cloud. Les rares outils externes que nous utilisons sont français ou européens.</p>
                 <Cases items={[
-                  'Vos notes passent par nos serveurs, en France, pour aller de votre téléphone à votre ordinateur.',
-                  'Un fichier envoyé attend son destinataire en France, et nulle part ailleurs.',
+                  'Rien ne passe par un cloud américain ou chinois.',
+                  'Ce site et son blog sont hébergés en France, comme tout le reste.',
                 ]} />
                 <div className="panel"><div className="dg" data-diagram={HOSTING}></div></div>
               </article>
@@ -141,11 +141,11 @@ export function Home() {
           </div>
           <div className="grid">
             <article className="card card--row card--open span-6">
-              <h3>Vivre des abonnements, pas de vos données</h3>
-              <p>Pas de publicité ciblée, pas de pisteurs tiers, jamais de revente. Nos services se financent par leurs options payantes.</p>
+              <h3>Vivre de nos abonnements, pas de vos données</h3>
+              <p>Pas de publicité ciblée, pas de pisteurs, jamais de revente. Ceux qui nous financent sont nos abonnés, pas des annonceurs.</p>
               <Cases items={[
-                'Les versions gratuites ne vous profilent pas : rien de ce que vous écrivez ne sert à vous cibler.',
-                'Aucun pisteur publicitaire, ni dans nos applications ni sur ce site.',
+                'Ce site ne collecte aucune donnée personnelle quand vous le parcourez.',
+                'Une offre gratuite chez nous ne se paie pas en profil publicitaire.',
               ]} />
               <div className="panel">
                 <div className="stage stage--fade-b" aria-hidden="true">
@@ -158,7 +158,7 @@ export function Home() {
                         <div className="ui-meta" data-tg-count>2 sur 5</div>
                       </div>
                       <ul className="ui-toggles__list">
-                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Héberger en France</span><span className="ui-tg__sub">Sur nos propres serveurs</span></span><button className="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Héberger en France" tabIndex={-1}><i></i></button></li>
+                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Héberger en France</span><span className="ui-tg__sub">Et nulle part ailleurs</span></span><button className="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Héberger en France" tabIndex={-1}><i></i></button></li>
                         <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Chiffrer vos contenus</span><span className="ui-tg__sub">De bout en bout ou en base</span></span><button className="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Chiffrer vos contenus" tabIndex={-1}><i></i></button></li>
                         <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Publicité ciblée</span><span className="ui-tg__sub">Jamais</span></span><button className="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Publicité ciblée" tabIndex={-1}><i></i></button></li>
                         <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Revente à des tiers</span><span className="ui-tg__sub">Jamais</span></span><button className="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Revente à des tiers" tabIndex={-1}><i></i></button></li>
@@ -173,7 +173,7 @@ export function Home() {
               <h3>Vous laisser la main sur vos données</h3>
               <p>Vos droits RGPD s’appliquent sans détour : accès, correction, effacement, portabilité et opposition.</p>
               <Cases items={[
-                'Demandez une copie de vos données ou leur effacement : nous répondons sous un mois, comme le veut le RGPD.',
+                'Une demande de copie ou d’effacement reçoit une réponse sous un mois, comme le prévoit le RGPD.',
                 'Une question sur vos données ? Écrivez à support@silvercore.fr ou passez sur notre Discord.',
               ]} />
               <div className="panel">
@@ -198,26 +198,26 @@ export function Home() {
           <div className="eng-more">
             <article>
               <h3>Garder le strict nécessaire</h3>
-              <p>Nous ne demandons que ce qu’un service doit savoir pour fonctionner, et nous ne gardons rien plus longtemps qu’utile.</p>
+              <p>Nous demandons seulement ce qu’il faut pour fonctionner, et nous effaçons ce qui ne sert plus.</p>
               <Cases items={[
-                'Un envoi et son lien s’effacent d’eux-mêmes au bout de 30 jours.',
-                'Certains services s’utilisent sans compte : il ne sert qu’à sauvegarder.',
+                'Les données techniques (adresse IP, navigateur) servent à bloquer les attaques, rien d’autre.',
+                'Une donnée sans usage est une donnée qu’on ne peut pas vous voler.',
               ]} />
             </article>
             <article>
               <h3>Dire ce qui se passe</h3>
               <p>Pannes, maintenances, choix techniques : nous les publions plutôt que de les taire.</p>
               <Cases items={[
-                <>La <a href={STATUS_URL}>page d’état</a> suit en direct nos services, nos API et nos bases.</>,
+                <>La <a href={STATUS_URL}>page d’état</a> suit en direct nos serveurs, nos API et nos bases.</>,
                 <>Nos choix d’hébergement et de chiffrement sont expliqués sur le <a href="/blog">blog</a>.</>,
               ]} />
             </article>
             <article>
               <h3>Refuser les portes dérobées</h3>
-              <p>Un accès caché, même prévu pour les autorités, est une faille pour tout le monde. Nous n’en voulons pas dans nos services.</p>
+              <p>Un accès caché, même prévu pour les autorités, est une faille pour tout le monde. Nous n’en construirons pas.</p>
               <Cases items={[
-                'Ce qui est chiffré de bout en bout, nous ne pouvons pas le lire, et nous ne construisons rien pour le faire.',
-                <>Nous l’avons dit face au projet européen <a href="/blog/chat-control-danger-silvercore">Chat Control</a>.</>,
+                'Ce que nous ne pouvons pas lire, nous ne chercherons pas à le lire.',
+                <>Nous l’avons dit publiquement face au projet européen <a href="/blog/chat-control-danger-silvercore">Chat Control</a>.</>,
               ]} />
             </article>
           </div>

@@ -39,7 +39,7 @@ export function Navbar() {
                 <div className="menu-col span-3">
                   <p className="t-label">Silvercore</p>
                   <a href="/#engagements">Engagements<span>Chiffrement, France, RGPD</span></a>
-                  <a href="/#souverainete">Souveraineté<span>Nos propres serveurs</span></a>
+                  <a href="/#souverainete">Souveraineté<span>Vos données en France</span></a>
                   <a href={STATUS_URL}>Statut<span>L’état des serveurs en direct</span></a>
                 </div>
                 <a className="menu-card span-3 start-10" href="/#souverainete">
@@ -78,7 +78,7 @@ export function Footer() {
         <div className="closing__cta close--type">
           <div className="section-head">
             <h2 id="close-h">Des outils qui restent en France</h2>
-            <p className="t-small muted">Silvernote et Silvertransfert, gratuits pour l’essentiel, chiffrés et hébergés chez nous.</p>
+            <p className="t-small muted">Silvernote et Silvertransfert, gratuits pour l’essentiel, chiffrés et hébergés en France.</p>
           </div>
           <a className="btn btn--primary btn--xl btn--wide" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
         </div>

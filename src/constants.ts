@@ -63,7 +63,7 @@ export const FAQS = [
   },
   {
     question: 'Où sont hébergées mes données ?',
-    answer: 'Sur nos propres serveurs en France. Les rares services externes que nous utilisons sont français ou européens et soumis au RGPD.',
+    answer: 'Sur nos serveurs en France. Les rares services externes que nous utilisons sont français ou européens et soumis au RGPD.',
   },
   {
     question: 'Silvercore revend-il mes données ?',
