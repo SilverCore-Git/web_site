@@ -14,12 +14,12 @@
 :root { --ground-bg: #17143a; --ground-surface: #221d52; --ground-ink: #f4f4f8; --ground-muted: #b7b3d8; --ground-accent: #8d84ff; }
 /* the hero: no picture, the headline very large across the page over a grid of faint dots (the blog
    covers' grid), a few lit like LEDs (DotField). The grid fades out towards the facts at the foot.
-   The whole ground is lightly blurred, so the dots soften behind the words instead of cutting into them */
+   The whole ground is held at half strength, so the dots stay behind the words instead of cutting into them */
 .hero--statement.hero--wide h1 { font-size: clamp(42px, 6.6vw, 112px); line-height: 1.02; max-width: 17ch;
   hyphens: manual; -webkit-hyphens: manual; }
 .hero--wide .hero__lead { max-width: 52ch; }
 .hero--wide .hero__facts { position: relative; }
-.dot-field { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; filter: blur(1.5px);
+.dot-field { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: .5;
   background-image: radial-gradient(circle at 9px 9px, rgb(141 132 255 / .15) 2.2px, transparent 2.8px);
   background-size: 18px 18px;
   -webkit-mask: linear-gradient(to bottom, #000 72%, transparent 96%); mask: linear-gradient(to bottom, #000 72%, transparent 96%); }
