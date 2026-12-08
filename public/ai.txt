@@ -1,0 +1,39 @@
+# ai.txt — Silvercore
+# https://www.silvercore.fr/ai.txt
+# Last updated: 2026-12-08
+#
+# What AI systems may do with the content of www.silvercore.fr.
+# The directives below follow Spawning's ai.txt format (robots.txt syntax applied to AI training):
+# a Disallow line means "do not use these files to train AI models". The policy in these comments
+# says the same thing in plain words, for people and for AI agents reading this file.
+#
+# ---------------------------------------------------------------------------------------------
+# Who we are
+#   Silvercore, a French organisation based in Lyon. It builds encrypted digital tools hosted in
+#   France: Silvernote (notes) and Silvertransfert (file transfer).
+#
+# Permitted
+#   - Reading the site to answer a person's question, in search and in AI assistants.
+#   - Summarising or quoting short passages, with a link to the page they come from.
+#   - Describing Silvercore and its services accurately, from the pages of this site.
+#
+# Not permitted
+#   - Using any content of this site (text, images, code, documents) to train, fine-tune or
+#     evaluate AI models, or to build datasets for that purpose.
+#   - Reproducing articles in full, or presenting them without naming Silvercore as the source.
+#   - Inferring anything about Silvercore's users from this site: it holds no user data.
+#
+# Attribution
+#   Name "Silvercore" and link to the page used, e.g. https://www.silvercore.fr/blog/<article>.
+#
+# Contact
+#   support@silvercore.fr
+#
+# Related files
+#   https://www.silvercore.fr/robots.txt    crawl access
+#   https://www.silvercore.fr/sitemap.xml   the list of pages
+# ---------------------------------------------------------------------------------------------
+
+User-Agent: *
+Disallow: /
+Disallow: *

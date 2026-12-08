@@ -84,6 +84,16 @@
 .service-card__head img { width: 40px; height: 40px; border-radius: var(--r-md); }
 .service-card__head h3 { margin: 0; }
 .service-card .link { justify-self: start; }
+/* the whole card opens the service: its one link is stretched over the card (::before; ::after is the
+   kit's arrow), so there is still a single link for the keyboard and screen readers. Hovering anywhere
+   on the card moves the arrow and lifts the panel (the kit's .card--open hover); the keyboard focus
+   rings the whole card */
+.service-card { cursor: pointer; }
+.service-card .link::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.service-card:hover .link { text-decoration-color: var(--accent); }
+.service-card:hover .link::after { transform: translateX(3px); }
+.service-card .link:focus-visible { outline: none; }
+.service-card:has(.link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 #services .panel { --p-h: 340px; background: var(--ground-bg); position: relative; overflow: hidden; }
 /* the service cards: each app's own screen, cropped from the panel's top-left corner to its edges */
 .shot-crop { position: absolute; left: 40px; top: 40px; margin: 0; }
@@ -500,3 +510,19 @@ a:hover > .post-pic img, a:focus-visible > .post-pic img { transform: scale(1.04
 /* /faq: one group per subject, its name over its rows */
 .qa-group { margin-top: var(--s-9, 64px); }
 .qa-group__label { margin: 0 0 var(--s-4); color: var(--muted); }
+
+
+/* the close: on a computer its line stands on one line (the kit caps the head at 760px and the line at
+   60ch, which broke it in two); on a tablet and a phone it wraps as before */
+@media (min-width: 1024px) {
+  .closing__cta > .section-head { max-width: none; }
+  .closing__cta > .section-head > p { max-width: none; white-space: nowrap; }
+}
+
+
+/* a link or button to a place on the same page (#engagements, /#engagements on the home page, the
+   skip link) glides there instead of jumping. :root outweighs the kit's html { scroll-behavior: auto }
+   whatever the order the sheets load in; under reduced motion the jump stays instant */
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+}
