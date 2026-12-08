@@ -1,44 +1,12 @@
 import { usePageMeta, HOME } from '@/src/seo';
-import { MAIN_ACTION, SERVICES, FAQS, STATUS_URL } from '@/src/constants';
+import { MAIN_ACTION, SERVICES, FAQS } from '@/src/constants';
+import { QaRows } from '@/src/components/QaRows';
 import { BlogService } from '@/src/services/blogService';
-import { Arrow, Check, formatDate } from '@/src/components/ui';
+import { Arrow, formatDate } from '@/src/components/ui';
 import { EuropeMap } from '@/src/components/EuropeMap';
+import { Engagements } from '@/src/components/Engagements';
 
 const [note, transfer] = SERVICES;
-
-const E2E = JSON.stringify({
-  layout: 'lanes',
-  curve: 'curve',
-  alt: 'Vos données sont chiffrées sur votre appareil, stockées illisibles sur nos serveurs, puis déchiffrées seulement sur vos appareils et chez les personnes que vous invitez.',
-  input: { label: 'Vos données', icon: 'ui:file-text', meta: 'sur votre appareil' },
-  core: { label: 'Chiffré', icon: 'ui:lock' },
-  lanes: [
-    { label: 'Nos serveurs', icon: 'ui:server', meta: 'illisible', done: true },
-    { label: 'Vos appareils', icon: 'ui:monitor-smartphone', meta: 'déchiffrent', done: true },
-    { label: 'Vos invités', icon: 'ui:users', meta: 'déchiffrent', done: true },
-  ],
-});
-
-/** "En pratique": what an engagement changes, said plainly, case by case */
-function Cases({ items }: { items: React.ReactNode[] }) {
-  return (
-    <ul className="eng-cases" aria-label="En pratique">
-      {items.map((text, i) => <li key={i}>{text}</li>)}
-    </ul>
-  );
-}
-
-const HOSTING = JSON.stringify({
-  layout: 'hub',
-  alt: 'Les données chiffrées, les comptes, le site et la page d’état tournent tous sur les serveurs de Silvercore, en France.',
-  center: { label: 'Serveurs Silvercore', icon: '/assets/logo/scoreV2/silvercore_logo.svg' },
-  spokes: [
-    { label: 'Données chiffrées', icon: 'ui:file-lock' },
-    { label: 'Comptes', icon: 'ui:users' },
-    { label: 'Site et blog', icon: 'ui:globe' },
-    { label: 'Page d’état', icon: 'ui:activity' },
-  ],
-});
 
 export function Home() {
   usePageMeta({ title: HOME.title, description: HOME.description, path: '/' });
@@ -110,119 +78,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* ENGAGEMENTS: seven rules that hold for every service, each with what it means inside the apps.
-          Two screens of cards, then three more in words only */}
-      <section className="section g2 eng-tail ground-surface" id="engagements" aria-labelledby="engagements-h">
-        <div className="wrap">
-          <div className="group">
-            <div className="section-head">
-              <h2 id="engagements-h">Nos engagements. <span className="muted">Ils valent pour tout ce que nous construisons.</span></h2>
-            </div>
-            <div className="grid">
-              <article className="card card--row card--open span-6">
-                <h3>Chiffrer avant de stocker</h3>
-                <p>Ce que vous nous confiez est chiffré : de bout en bout quand c’est techniquement possible, sinon dans nos bases.</p>
-                <Cases items={[
-                  'Avec le chiffrement de bout en bout, même nous ne pouvons pas lire vos contenus.',
-                  'Sans lui, vos données sont tout de même chiffrées, jamais stockées en clair.',
-                ]} />
-                <div className="panel"><div className="dg" data-diagram={E2E}></div></div>
-              </article>
-              <article className="card card--row card--open span-6">
-                <h3>Garder vos données en France</h3>
-                <p>Nos serveurs sont en France, hors des géants américains ou chinois du cloud. Les rares outils externes que nous utilisons sont français ou européens.</p>
-                <Cases items={[
-                  'Rien ne passe par un cloud américain ou chinois.',
-                  'Ce site et son blog sont hébergés en France, comme tout le reste.',
-                ]} />
-                <div className="panel"><div className="dg" data-diagram={HOSTING}></div></div>
-              </article>
-            </div>
-          </div>
-          <div className="grid">
-            <article className="card card--row card--open span-6">
-              <h3>Vivre de nos abonnements, pas de vos données</h3>
-              <p>Pas de publicité ciblée, pas de pisteurs, jamais de revente. Ceux qui nous financent sont nos abonnés, pas des annonceurs.</p>
-              <Cases items={[
-                'Ce site ne collecte aucune donnée personnelle quand vous le parcourez.',
-                'Une offre gratuite chez nous ne se paie pas en profil publicitaire.',
-              ]} />
-              <div className="panel">
-                <div className="stage stage--fade-b" aria-hidden="true">
-                  <div className="at-right to-edge" style={{ '--ax': '32px', '--ay': '48px' } as React.CSSProperties}>
-                    <div className="ui ui-panel ui-toggles" data-ui="toggles">
-                      <div className="ui-head">
-                        <svg className="ui-icon ui-toggles__ico" viewBox="0 0 16 16"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z" /><path d="m5.8 8 1.6 1.6 3-3.2" /></svg>
-                        <div className="ui-title">Ce que Silvercore fait de vos données</div>
-                        <span className="ui-spacer"></span>
-                        <div className="ui-meta" data-tg-count>2 sur 5</div>
-                      </div>
-                      <ul className="ui-toggles__list">
-                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Héberger en France</span><span className="ui-tg__sub">Et nulle part ailleurs</span></span><button className="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Héberger en France" tabIndex={-1}><i></i></button></li>
-                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Chiffrer vos contenus</span><span className="ui-tg__sub">De bout en bout ou en base</span></span><button className="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Chiffrer vos contenus" tabIndex={-1}><i></i></button></li>
-                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Publicité ciblée</span><span className="ui-tg__sub">Jamais</span></span><button className="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Publicité ciblée" tabIndex={-1}><i></i></button></li>
-                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Revente à des tiers</span><span className="ui-tg__sub">Jamais</span></span><button className="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Revente à des tiers" tabIndex={-1}><i></i></button></li>
-                        <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Pisteurs tiers</span><span className="ui-tg__sub">Jamais</span></span><button className="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Pisteurs tiers" tabIndex={-1}><i></i></button></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article className="card card--row card--open span-6">
-              <h3>Vous laisser la main sur vos données</h3>
-              <p>Vos droits RGPD s’appliquent sans détour : accès, correction, effacement, portabilité et opposition.</p>
-              <Cases items={[
-                'Une demande de copie ou d’effacement reçoit une réponse sous un mois, comme le prévoit le RGPD.',
-                'Une question sur vos données ? Écrivez à support@silvercore.fr ou passez sur notre Discord.',
-              ]} />
-              <div className="panel">
-                <div className="stage stage--fade-b" aria-hidden="true">
-                  <div className="at-rise fit" style={{ '--fit-max': '340px', '--ay': '40px' } as React.CSSProperties}>
-                    <div className="ui ui-panel ui-checks" data-ui="checklist">
-                      <div className="ui-checks__head"><div className="ui-title">Vos droits RGPD</div><span className="ui-spacer"></span><div className="ui-meta" data-checks-count>2 sur 5</div></div>
-                      <div className="ui-checks__bar"><i data-checks-bar style={{ '--k': 0.4 } as React.CSSProperties}></i></div>
-                      <ul className="ui-checks__list">
-                        <li className="ui-check is-done"><span className="ui-check__box"><Check /></span><span className="ui-check__label">Accès à vos données</span></li>
-                        <li className="ui-check is-done"><span className="ui-check__box"><Check /></span><span className="ui-check__label">Rectification</span></li>
-                        <li className="ui-check"><span className="ui-check__box"><Check /></span><span className="ui-check__label">Effacement</span></li>
-                        <li className="ui-check"><span className="ui-check__box"><Check /></span><span className="ui-check__label">Portabilité</span></li>
-                        <li className="ui-check"><span className="ui-check__box"><Check /></span><span className="ui-check__label">Opposition au traitement</span></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div className="eng-more">
-            <article>
-              <h3>Garder le strict nécessaire</h3>
-              <p>Nous demandons seulement ce qu’il faut pour fonctionner, et nous effaçons ce qui ne sert plus.</p>
-              <Cases items={[
-                'Les données techniques (adresse IP, navigateur) servent à bloquer les attaques, rien d’autre.',
-                'Une donnée sans usage est une donnée qu’on ne peut pas vous voler.',
-              ]} />
-            </article>
-            <article>
-              <h3>Dire ce qui se passe</h3>
-              <p>Pannes, maintenances, choix techniques : nous les publions plutôt que de les taire.</p>
-              <Cases items={[
-                <>La <a href={STATUS_URL}>page d’état</a> suit en direct nos serveurs, nos API et nos bases.</>,
-                <>Nos choix d’hébergement et de chiffrement sont expliqués sur le <a href="/blog">blog</a>.</>,
-              ]} />
-            </article>
-            <article>
-              <h3>Refuser les portes dérobées</h3>
-              <p>Un accès caché, même prévu pour les autorités, est une faille pour tout le monde. Nous n’en construirons pas.</p>
-              <Cases items={[
-                'Ce que nous ne pouvons pas lire, nous ne chercherons pas à le lire.',
-                <>Nous l’avons dit publiquement face au projet européen <a href="/blog/chat-control-danger-silvercore">Chat Control</a>.</>,
-              ]} />
-            </article>
-          </div>
-        </div>
-      </section>
+      <Engagements />
 
       {/* BLOG: the latest articles as rows (a calm section) */}
       <section className="section" id="blog" aria-labelledby="blog-h">
@@ -250,25 +106,18 @@ export function Home() {
         </div>
       </section>
 
-      {/* FAQ: every answer open */}
+      {/* FAQ: six last questions as numbered rows, the question left and its answer right, every answer
+          open (the engagements' numbering, carried on); the way to the rest and to the support in the head */}
       <section className="section ground-surface" id="questions" aria-labelledby="questions-h">
         <div className="wrap">
-          <div className="grid grid--top">
-            <div className="span-5 stack-4">
-              <h2 id="questions-h">Questions</h2>
-              <p className="muted">Ce qu’on nous demande le plus souvent.</p>
+          <div className="section-head section-head--row">
+            <h2 id="questions-h">Questions. <span className="muted">Ce qu’on nous demande le plus.</span></h2>
+            <div className="qa-links">
               <a className="link" href="/faq">Lire toutes les réponses</a>
-              <a className="link" href={STATUS_URL}>Consulter l’état des services</a>
-            </div>
-            <div className="faq span-6 start-7">
-              {FAQS.slice(0, 5).map((f) => (
-                <div className="faq__item" key={f.question}>
-                  <h3>{f.question}</h3>
-                  <p>{f.answer}</p>
-                </div>
-              ))}
+              <a className="link" href="/contact">Écrire au support</a>
             </div>
           </div>
+          <QaRows items={FAQS.filter((f) => f.home)} />
         </div>
       </section>
     </>

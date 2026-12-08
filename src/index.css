@@ -101,48 +101,253 @@
   .app > .app__pane + .app__pane { border-top: 0; }
 }
 
-/* the engagements: two screens of cards (the kit's .g2), then three more engagements in words that
-   follow them at their own height, not on a screen of their own */
-@media (min-width: 1280px) {
-  main > section.g2.eng-tail { height: auto; }
-  main > section.g2.eng-tail > .wrap { height: auto;
-    grid-template-rows: repeat(2, calc(100vh - var(--padt) - var(--padb) - var(--bar))) auto;
-    grid-template-rows: repeat(2, calc(100svh - var(--padt) - var(--padb) - var(--bar))) auto; }
-  main > section.g2.eng-tail > .wrap > .grid { align-self: stretch; }
+/* the engagements as a charter: seven numbered rules on the left (5 of 12 columns), one picture on the
+   right (7 of 12) that follows the open rule. Each rule's picture sits in the same grid area as the
+   others (li is display: contents) and fades in when its rule opens. Under 1024 the rules stack and
+   the open rule shows its picture under its own lines. */
+.eng-list { list-style: none; margin: 0; padding: 0; }
+.eng-rule__head { border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+.eng-rule:last-child .eng-rule__head { border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+.eng-rule h3 { margin: 0; font: inherit; }
+.eng-rule button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; gap: var(--s-3);
+  padding-block: 14px;
+  font-size: var(--t-card, 20px); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em;
+  color: color-mix(in oklab, var(--ink) 58%, var(--bg));
+  transition: color var(--dur, .2s) var(--ease, ease);
 }
-/* below 1280 the sections take their content's height: the groups simply follow one another */
-@media (max-width: 1279px) {
-  main > section.g2.eng-tail > .wrap { display: flex; flex-direction: column; row-gap: var(--s-9); }
-  main > section.g2.eng-tail > .wrap > * { align-self: stretch; }
-  main > section.g2.eng-tail > .wrap > :last-child { margin-block: 0; }
-}
-/* side by side, the cards share their rows (title, lines, cases, panel), so every panel starts on one line */
-@media (min-width: 1024px) {
-  #engagements .grid { grid-auto-rows: auto auto auto 1fr; row-gap: 0; }
-  #engagements .grid > .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-}
-#engagements .panel { --p-h: 220px; background: var(--ground-bg); }
-@media (max-width: 639px) { #engagements .panel { --p-h: 200px; } }
-@media (min-width: 640px) and (max-width: 1023px) { #engagements .panel { --p-h: 300px; } }
+.eng-rule button:hover, .eng-rule.is-on button { color: var(--ink); }
+.eng-rule button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.eng-rule__n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--muted); transition: color var(--dur, .2s) var(--ease, ease); }
+.eng-rule.is-on .eng-rule__n { color: var(--accent); }
+.eng-rule.is-past .eng-rule__n { color: color-mix(in oklab, var(--accent) 55%, var(--muted)); }
+/* the open rule's sentence: rows 0fr to 1fr, so it opens to its own height */
+.eng-rule__body { display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .32s var(--ease, ease), visibility 0s linear .32s; }
+.eng-rule__body > div { overflow: hidden; min-height: 0; }
+.eng-rule__body p { margin: 0; padding: 0 0 18px calc(40px + var(--s-3)); max-width: 46ch;
+  font-size: 16px; line-height: 24px; color: color-mix(in oklab, var(--ink) 84%, var(--bg)); text-wrap: pretty; }
+.eng-rule.is-on .eng-rule__body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .32s var(--ease, ease); }
 
-/* "En pratique": what an engagement changes, one plain sentence per case, a short violet rule before each */
-.eng-cases { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: var(--s-3); align-content: start; max-width: 50ch; }
-.eng-cases li { position: relative; padding-left: 22px; font-size: 15px; line-height: 22px;
-  color: color-mix(in oklab, var(--ink) 66%, var(--bg)); text-wrap: pretty; }
-.eng-cases li::before { content: ""; position: absolute; left: 0; top: 10px; width: 10px; height: 2px; border-radius: 1px; background: var(--accent); }
-.eng-cases a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-underline-offset: 3px; }
-.eng-cases a:hover { color: var(--accent); }
+/* the picture: a card holding one panel, the "En pratique" line under it */
+.eng-vis { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; box-sizing: border-box;
+  padding: 8px; border-radius: var(--r-lg, 20px); background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+.eng-vis__panel { --p-h: 0px; min-height: 280px; border-radius: 12px; }
+.eng-vis__case { margin: 0; padding: 18px 20px 14px; display: grid; gap: 4px;
+  font-size: 16px; line-height: 24px; color: color-mix(in oklab, var(--ink) 84%, var(--card)); text-wrap: pretty; }
+.eng-vis__case .t-label { color: var(--muted); }
 
-/* the three last engagements: words only, three columns under one rule */
-.eng-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8);
-  padding-top: var(--s-7); border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
-.eng-more h3 { margin: 0; font-size: 22px; line-height: 30px; font-weight: 560; letter-spacing: -0.012em; text-wrap: balance; }
-.eng-more > article > p { margin: var(--s-3) 0 0; font-size: 16px; line-height: 24px; color: color-mix(in oklab, var(--ink) 84%, var(--bg)); max-width: 46ch; }
-@media (min-width: 1024px) {
-  .eng-more { grid-template-rows: auto auto 1fr; row-gap: 0; }
-  .eng-more > article { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+/* the navigation under the list: the count, two arrows and a rail of seven segments. Live, the rail
+   fills with the scroll itself (--p from 0 to 7, set by the component), so the open rule's segment
+   fills while it is read; a spark rides the end of the fill. Each segment goes to its rule, and on
+   hover names it above the rail. */
+.eng-nav { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-5); }
+.eng-nav__count { min-width: 5.5ch; font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.eng-nav__count b { color: var(--ink); font-weight: 500; }
+.eng-nav__arrow { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+  color: var(--ink); transition: color var(--dur, .2s) var(--ease, ease), background var(--dur, .2s) var(--ease, ease); }
+.eng-nav__arrow svg { width: 13px; height: 13px; }
+.eng-nav__arrow--prev svg { transform: scaleX(-1); }
+.eng-nav__arrow:hover:not(:disabled) { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.eng-nav__arrow:focus-visible, .eng-nav__seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eng-nav__arrow:disabled { cursor: default; opacity: .3; }
+
+.eng-nav__bar { --p: 1; flex: 1 1 auto; min-width: 0; display: flex; gap: 5px; }
+.eng-nav__seg { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; height: 28px; cursor: pointer; display: grid; align-items: center; }
+/* the rail: a hairline track, the fill grows inside it */
+.eng-nav__seg i { position: relative; display: block; height: 3px; border-radius: 2px; overflow: visible;
+  background: color-mix(in oklab, var(--ink) 14%, transparent); transition: height .2s var(--ease, ease); }
+.eng-nav__seg i::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 70%, var(--ink)), var(--accent));
+  transform-origin: left center; transform: scaleX(clamp(0, calc(var(--p) - var(--i)), 1)); }
+/* the spark at the end of the fill, on the open segment only */
+.eng-nav__seg i::after { content: ""; position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  left: calc(clamp(0, calc(var(--p) - var(--i)), 1) * 100%); background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent), 0 0 14px color-mix(in oklab, var(--accent) 70%, transparent);
+  opacity: 0; transform: scale(.4); transition: opacity .25s ease, transform .25s var(--ease, ease); }
+.eng-nav__seg.is-on i::after { opacity: 1; transform: none; }
+.eng-nav__seg:hover i { height: 5px; }
+/* at rest (no pinned scroll) the fill moves with an ease; live it follows the scrollbar exactly */
+#engagements:not(.is-live) .eng-nav__seg i::before { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+#engagements:not(.is-live) .eng-nav__seg i::after { transition: left .45s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, transform .25s var(--ease, ease); }
+/* the segment's name above the rail on hover or keyboard focus */
+.eng-nav__seg::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 4px;
+  padding: 6px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; z-index: 5;
+  font-size: 12.5px; line-height: 1.3; color: var(--ink); background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); box-shadow: 0 6px 20px color-mix(in oklab, #000 30%, transparent);
+  opacity: 0; transition: opacity .15s ease, translate .15s ease; }
+.eng-nav__seg:first-child::after { left: 0; translate: 0 4px; }
+.eng-nav__seg:last-child::after { left: auto; right: 0; translate: 0 4px; }
+.eng-nav__seg:is(:hover, :focus-visible)::after { opacity: 1; translate: -50% 0; }
+.eng-nav__seg:first-child:is(:hover, :focus-visible)::after, .eng-nav__seg:last-child:is(:hover, :focus-visible)::after { translate: 0 0; }
+/* on the last rule, "next" goes to the blog: it says so on hover, and its arrow points down */
+.eng-nav__arrow[data-tip] { position: relative; }
+.eng-nav__arrow[data-tip] svg { transform: rotate(90deg); }
+.eng-nav__arrow[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); right: 0;
+  padding: 6px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; z-index: 5;
+  font-size: 12.5px; line-height: 1.3; color: var(--ink); background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); box-shadow: 0 6px 20px color-mix(in oklab, #000 30%, transparent);
+  opacity: 0; translate: 0 4px; transition: opacity .15s ease, translate .15s ease; }
+.eng-nav__arrow[data-tip]:is(:hover, :focus-visible)::after { opacity: 1; translate: 0 0; }
+@media (hover: none) { .eng-nav__seg::after, .eng-nav__arrow[data-tip]::after { display: none; } }
+@media (max-width: 639px) {
+  .eng-nav { gap: var(--s-2); }
+  .eng-nav__arrow { width: 40px; height: 40px; }
+  .eng-nav__bar { gap: 4px; }
 }
-@media (max-width: 1023px) { .eng-more { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); } }
+.eng-vis__case a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-underline-offset: 3px; }
+.eng-vis__case a:hover { color: var(--accent); }
+@media (min-width: 1024px) {
+  .eng-charter { flex: 1 1 0; min-height: 0; display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter, 24px);
+    grid-template-rows: repeat(7, auto) minmax(0, 1fr) auto; }
+  .eng-list, .eng-rule { display: contents; }
+  .eng-nav { grid-column: 1; grid-row: 9; padding-top: var(--s-4); }
+  .eng-rule__head { grid-column: 1; grid-row: var(--i); }
+  .eng-rule__vis { grid-column: 2; grid-row: 1 / -1; min-height: 0;
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity .28s var(--ease, ease), transform .28s var(--ease, ease), visibility 0s linear .28s; }
+  .eng-rule.is-on .eng-rule__vis { opacity: 1; visibility: visible; transform: none;
+    transition: opacity .28s var(--ease, ease) .06s, transform .28s var(--ease, ease) .06s; }
+}
+@media (max-width: 1023px) {
+  .eng-rule__vis { display: none; }
+  .eng-rule.is-on .eng-rule__vis { display: block; padding-bottom: var(--s-5); }
+  .eng-vis__panel { min-height: 300px; }
+}
+@media (max-width: 639px) {
+  .eng-rule button { font-size: 18px; grid-template-columns: 32px minmax(0, 1fr); }
+  .eng-rule__body p { padding-left: calc(32px + var(--s-3)); }
+  .eng-vis__panel { min-height: 260px; }
+}
+/* live: the section is HOLD + 1 screens tall (--h set inline) and its .wrap holds on screen while the
+   page scrolls natively under it; nothing else on the page is sticky */
+main > section#engagements.is-live { height: calc(var(--h) * 100vh); height: calc(var(--h) * 100svh); min-height: 0; padding: 0; display: block; }
+main > section#engagements.is-live > .wrap { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box;
+  padding-block: var(--padt) calc(var(--padb) + var(--bar)); }
+
+/* live under 1024px: one rule at a time. The stage is the heading, the bar, the open rule and its
+   picture, which takes what the screen leaves; the scroll changes the rule */
+@media (max-width: 1023px) {
+  #engagements.is-live > .wrap { display: flex; flex-direction: column; }
+  #engagements.is-live .section-head { margin-bottom: var(--s-4); flex: none; }
+  #engagements.is-live .eng-charter { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  #engagements.is-live .eng-nav { order: -1; flex: none; padding: 0 0 var(--s-3); }
+  #engagements.is-live .eng-list { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  #engagements.is-live .eng-rule { display: none; }
+  #engagements.is-live .eng-rule.is-on { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+    animation: eng-swap .4s cubic-bezier(.22, 1, .36, 1) both; }
+  #engagements.is-live .eng-rule__head { border: 0; flex: none; }
+  #engagements.is-live .eng-rule button { padding-block: 4px 8px; cursor: default; }
+  #engagements.is-live .eng-rule__body { transition: none; }
+  #engagements.is-live .eng-rule__body p { padding-bottom: var(--s-4); }
+  #engagements.is-live .eng-rule.is-on .eng-rule__vis { flex: 1 1 0; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; }
+  #engagements.is-live .eng-vis { flex: 1 1 0; min-height: 0; height: auto; }
+  #engagements.is-live .eng-vis__panel { min-height: 150px; }
+  #engagements.is-live .eng-vis__case { padding: 12px 14px 8px; font-size: 15px; line-height: 22px; }
+}
+@keyframes eng-swap { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---- the schematics (sk-): each element rests in its finished state; the keyframes play from the
+   earlier state when the rule opens (.is-on), so reduced motion shows the end. One pass, then still. */
+.eng-sk { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: clamp(12px, 3%, 28px); box-sizing: border-box; overflow: visible;
+  --sk-line: color-mix(in oklab, var(--ink) 20%, transparent);
+  --sk-node: color-mix(in oklab, var(--card) 88%, var(--ink));
+  --sk-tint: color-mix(in oklab, var(--accent) 16%, var(--card));
+  --sk-ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: var(--font-text, inherit); }
+.eng-sk text { font-size: 13px; fill: var(--ink); letter-spacing: 0.005em; }
+.eng-sk .sk-label { fill: var(--muted); font-size: 12.5px; }
+.eng-sk .sk-tag { fill: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.sk-node rect { fill: var(--sk-node); stroke: var(--sk-line); stroke-width: 1; }
+.sk-node--acc rect { fill: var(--sk-tint); stroke: color-mix(in oklab, var(--accent) 55%, transparent); }
+.sk-node--off rect { fill: none; stroke-dasharray: 4 4; }
+.sk-node--off text { fill: var(--muted); }
+.sk-hair { stroke: var(--sk-line); }
+.sk-text { fill: color-mix(in oklab, var(--ink) 45%, transparent); }
+.sk-wire { stroke: var(--sk-line); stroke-width: 1.5; fill: none; }
+.sk-wire--off { stroke-dasharray: 4 5; }
+.sk-acc-fill { fill: var(--accent); }
+.sk-on-acc { fill: none; stroke: var(--accent-ink, #fff); stroke-width: 1.8; stroke-linejoin: round; }
+.sk-on-acc-t { fill: var(--accent-ink, #fff) !important; font-size: 11px !important; font-weight: 700; }
+.sk-led { fill: color-mix(in oklab, var(--accent) 80%, var(--ink)); }
+.sk-unit { fill: color-mix(in oklab, var(--accent) 45%, var(--card)); }
+.sk-dot { fill: var(--accent); opacity: 0; }
+.sk-off { opacity: .55; }
+.sk-off path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sk-cross circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.sk-cross path { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.sk-cross, .sk-lock { transform-box: fill-box; transform-origin: center; }
+.sk-border { fill: color-mix(in oklab, var(--accent) 6%, transparent); stroke: color-mix(in oklab, var(--accent) 60%, transparent); stroke-width: 1.5; stroke-dasharray: 7 6; }
+.sk-chip rect { fill: var(--sk-tint); stroke: color-mix(in oklab, var(--accent) 45%, transparent); }
+.sk-chip text { font-size: 12.5px; }
+.sk-brace { fill: none; stroke: color-mix(in oklab, var(--accent) 60%, transparent); stroke-width: 1.5; }
+.sk-track { stroke: var(--sk-line); stroke-width: 4; stroke-linecap: round; }
+.sk-fill { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transform-box: fill-box; transform-origin: left center; }
+.sk-step circle { fill: var(--accent); stroke: var(--card); stroke-width: 3; }
+.sk-step path { fill: none; stroke: var(--accent-ink, #fff); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sk-step { transform-box: fill-box; transform-origin: center; }
+.sk-keep { fill: var(--accent); }
+.sk-drop { fill: color-mix(in oklab, var(--ink) 45%, transparent); opacity: .25; }
+.sk-filter { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.sk-event rect { fill: var(--card); stroke: color-mix(in oklab, var(--accent) 55%, transparent); }
+.sk-event circle { fill: var(--accent); }
+.sk-pipe { fill: var(--sk-tint); stroke: color-mix(in oklab, var(--accent) 55%, transparent); stroke-width: 1.5; }
+.sk-packet { opacity: 0; }
+
+@keyframes sk-in { from { opacity: 0; } }
+@keyframes sk-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes sk-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sk-draw { from { stroke-dashoffset: 1; } }
+@keyframes sk-pulse { 50% { transform: scale(1.12); } }
+@keyframes sk-plain { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(42px); } }
+@keyframes sk-cipher { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(46px); } }
+@keyframes sk-travel { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes sk-coin { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(224px); } }
+@keyframes sk-grow { from { transform: scaleX(0); } }
+@keyframes sk-fall { 0% { transform: translate(var(--dx), var(--dy)); } 45% { transform: translate(0, var(--dy)); } 100% { transform: none; } }
+@keyframes sk-dim { from { opacity: 1; } }
+@keyframes sk-packet { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(214px); } }
+@keyframes sk-probe { from { stroke-dashoffset: 1; } }
+
+.eng-rule.is-on .sk-plain { animation: sk-plain .8s var(--sk-ease) .25s both; }
+.sk-plain, .sk-cipher { opacity: 0; }
+.eng-rule.is-on .sk-cipher { animation: sk-cipher .8s var(--sk-ease) 1.05s both; }
+.eng-rule.is-on .sk-lock { animation: sk-pulse .5s ease-out .95s both; }
+.eng-rule.is-on .sk-stored { animation: sk-in .35s ease-out var(--d) both; }
+
+.eng-rule.is-on .sk-border { animation: sk-in .6s ease-out .05s both; }
+.eng-rule.is-on .sk-dot { animation: sk-travel .9s var(--sk-ease) var(--d) both; }
+.sk-draw { stroke-dasharray: 1; }
+.eng-rule.is-on .sk-draw { animation: sk-draw .5s ease-out 1.2s both; }
+.eng-rule.is-on .sk-cross { animation: sk-pop .35s var(--sk-ease) var(--d, 1.65s) both; }
+.eng-rule.is-on .sk-late { animation: sk-in .4s ease-out var(--d, 1.8s) both; }
+
+.eng-rule.is-on .sk-coin { animation: sk-coin 1.5s cubic-bezier(.45, 0, .55, 1) var(--d) 2 both; }
+.sk-coin { opacity: 0; }
+
+.eng-rule.is-on .sk-chip { animation: sk-rise .45s var(--sk-ease) var(--d) both; }
+.eng-rule.is-on .sk-fill { animation: sk-grow 1.6s cubic-bezier(.45, 0, .55, 1) .75s both; }
+.eng-rule.is-on .sk-step { animation: sk-pop .35s var(--sk-ease) var(--d) both; }
+
+.eng-rule.is-on .sk-drop { animation: sk-dim .9s ease-out calc(var(--d) + .6s) both; }
+.eng-rule.is-on .sk-keep { animation: sk-fall 1s var(--sk-ease) var(--d) both; }
+
+.eng-rule.is-on .sk-event { animation: sk-rise .45s var(--sk-ease) .15s both; }
+.eng-rule.is-on .sk-arrive rect { animation: sk-flash 1s ease-out var(--d) both; }
+@keyframes sk-flash { 0% { stroke: var(--accent); fill: var(--sk-tint); } 100% { } }
+
+.eng-rule.is-on .sk-packet { animation: sk-packet 1.8s cubic-bezier(.45, 0, .55, 1) .3s 2 both; }
+.sk-probe { stroke-dasharray: 1; }
+.eng-rule.is-on .sk-probe { animation: sk-probe .7s ease-out .6s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eng-sk * { animation: none !important; }
+  .eng-rule__body, .eng-rule.is-on .eng-rule__body, .eng-rule__vis, .eng-rule.is-on .eng-rule__vis { transition: none; transform: none; }
+}
 
 /* the statement: one line set large, the dealt liquid-type moment, over a violet glow */
 .statement { overflow: hidden; }
@@ -257,3 +462,26 @@ a:hover > .post-pic img, a:focus-visible > .post-pic img { transform: scale(1.04
   .post-head__excerpt { font-size: 18px; }
   .post-row--small { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 }
+
+
+/* the questions as numbered rows (QaRows): the number and the question on the left, the answer on the
+   right, every answer open; the same numbering in mono as the engagements above */
+.qa { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+.qa__row { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-3); row-gap: var(--s-2);
+  padding: var(--s-5) 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+.qa__n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; line-height: 28px; color: var(--accent); }
+.qa__q { margin: 0; font-family: var(--font-text, inherit); font-size: var(--t-card, 20px); line-height: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.qa__a { grid-column: 2; margin: 0; max-width: 60ch; font-size: 16px; line-height: 24px; color: color-mix(in oklab, var(--ink) 84%, var(--bg)); text-wrap: pretty; }
+.qa__a a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-underline-offset: 3px; }
+.qa__a a:hover { color: var(--accent); }
+@media (min-width: 1024px) {
+  .qa__row { grid-template-columns: 40px minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter, 24px); align-items: baseline; }
+  .qa__n { grid-column: 1; }
+  .qa__q { grid-column: 2; }
+  .qa__a { grid-column: 3; }
+}
+.qa-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+
+/* /faq: one group per subject, its name over its rows */
+.qa-group { margin-top: var(--s-9, 64px); }
+.qa-group__label { margin: 0 0 var(--s-4); color: var(--muted); }

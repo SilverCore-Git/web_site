@@ -48,37 +48,59 @@ export const SERVICES = [
   },
 ];
 
-export const FAQS = [
+/** The questions, in groups for /faq. `home: true` marks the six the home page shows: the buyer's last
+    questions (price, account, deleting, help), not the engagements the section above already states. */
+export const FAQ_GROUPS = ['Silvercore', 'Prix et compte', 'Vos données', 'Aide'] as const;
+
+export const FAQS: { question: string; answer: string; group: (typeof FAQ_GROUPS)[number]; home?: boolean }[] = [
   {
+    group: 'Silvercore', home: true,
     question: 'Qu’est-ce que Silvercore ?',
-    answer: 'Une organisation française basée à Lyon qui conçoit des services numériques européens et souverains, centrés sur la sécurité : Silvernote pour les notes, Silvertransfert pour les fichiers.',
+    answer: 'Une organisation française, basée à Lyon, qui conçoit des services numériques chiffrés et hébergés en France. Aujourd’hui : Silvernote pour les notes, Silvertransfert pour les fichiers.',
   },
   {
+    group: 'Silvercore',
+    question: 'Pourquoi Silvercore plutôt qu’un géant du numérique ?',
+    answer: 'Parce que nous vivons de nos abonnements, pas de vos données : pas de publicité ciblée, pas de pisteurs, pas de revente. Et vos données restent en France, sous le droit européen.',
+  },
+  {
+    group: 'Prix et compte', home: true,
     question: 'Les services sont-ils gratuits ?',
-    answer: 'Oui pour l’essentiel. La plupart fonctionnent en freemium : une version de base gratuite, et des fonctions en plus par abonnement.',
+    answer: 'Oui, pour l’essentiel. Chaque service a une version gratuite, et des options en plus par abonnement.',
   },
   {
+    group: 'Prix et compte', home: true,
+    question: 'Faut-il créer un compte ?',
+    answer: 'Pas toujours. Certains services s’utilisent sans compte. Un compte sert à sauvegarder vos données et à débloquer toutes les fonctions.',
+  },
+  {
+    group: 'Prix et compte', home: true,
+    question: 'Comment supprimer mon compte et mes données ?',
+    answer: 'Écrivez à support@silvercore.fr. Nous effaçons vos données et vous répondons sous un mois au plus, comme le prévoit le RGPD.',
+  },
+  {
+    group: 'Vos données',
     question: 'Mes données sont-elles vraiment chiffrées ?',
-    answer: 'Oui. Nos services principaux sont chiffrés de bout en bout. Pour ceux qui ne le permettent pas, les données sont chiffrées dans notre base de données.',
+    answer: 'Oui. Nos services principaux sont chiffrés de bout en bout. Les autres chiffrent vos données dans leurs bases : rien n’est stocké en clair.',
   },
   {
+    group: 'Vos données',
     question: 'Où sont hébergées mes données ?',
-    answer: 'Sur nos serveurs en France. Les rares services externes que nous utilisons sont français ou européens et soumis au RGPD.',
+    answer: 'En France, sur nos serveurs. Les rares outils externes que nous utilisons sont français ou européens, et soumis au RGPD.',
   },
   {
+    group: 'Vos données',
     question: 'Silvercore revend-il mes données ?',
     answer: 'Non, jamais. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.',
   },
   {
-    question: 'Puis-je utiliser les services sans compte ?',
-    answer: 'Certains, oui. Un compte sert à sauvegarder vos données et à accéder à toutes les fonctions.',
+    group: 'Aide', home: true,
+    question: 'Un service ne répond plus, que faire ?',
+    answer: 'Regardez d’abord la page d’état : elle suit nos serveurs, nos API et nos bases en direct. Si rien n’y est signalé, écrivez-nous.',
   },
   {
-    question: 'Pourquoi Silvercore plutôt qu’un autre service ?',
-    answer: 'Parce que nous ne monétisons pas vos données, que nous hébergeons tout en France et que nos outils restent simples à prendre en main.',
-  },
-  {
+    group: 'Aide', home: true,
     question: 'Comment contacter le support ?',
-    answer: 'Par le formulaire de contact, par email à support@silvercore.fr, sur nos réseaux sociaux ou sur notre serveur Discord de support.',
+    answer: 'Par e-mail à support@silvercore.fr, par le formulaire de contact ou sur notre serveur Discord de support.',
   },
 ];

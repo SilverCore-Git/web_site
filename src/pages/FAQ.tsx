@@ -1,5 +1,6 @@
 import { usePageMeta } from '@/src/seo';
-import { FAQS } from '@/src/constants';
+import { FAQS, FAQ_GROUPS } from '@/src/constants';
+import { QaRows } from '@/src/components/QaRows';
 import { PageHead } from '@/src/components/ui';
 
 export function FAQ() {
@@ -7,20 +8,20 @@ export function FAQ() {
   return (
     <section className="section section--page" aria-labelledby="faq-h">
       <div className="wrap">
-        <div className="grid grid--top">
-          <div className="span-5 stack-4">
-            <PageHead id="faq-h" title="Questions fréquentes" lead="Sur Silvercore, nos services et ce que nous faisons de vos données." />
-            <a className="link" href="/contact">Poser une autre question</a>
-          </div>
-          <div className="faq span-6 start-7">
-            {FAQS.map((f) => (
-              <div className="faq__item" key={f.question}>
-                <h2 className="t-card">{f.question}</h2>
-                <p>{f.answer}</p>
-              </div>
-            ))}
-          </div>
+        <div className="stack-4">
+          <PageHead id="faq-h" title="Questions fréquentes" lead="Sur Silvercore, nos services et ce que nous faisons de vos données." />
+          <a className="link" href="/contact">Poser une autre question</a>
         </div>
+        {FAQ_GROUPS.map((g) => {
+          const items = FAQS.filter((f) => f.group === g);
+          const start = FAQS.indexOf(items[0]) + 1;
+          return (
+            <div className="qa-group" key={g}>
+              <h2 className="t-label qa-group__label">{g}</h2>
+              <QaRows items={items} start={start} />
+            </div>
+          );
+        })}
       </div>
     </section>
   );
