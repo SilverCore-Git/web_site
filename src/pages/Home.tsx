@@ -22,10 +22,10 @@ export function Home() {
         <div className="wrap">
           <div className="hero-text hero__in">
             <div>
-              <h1 id="hero-h">Des outils numériques chiffrés, hébergés en France</h1>
+              <h1 id="hero-h">Des outils numériques souverains et sécurisés</h1>
               <p className="hero__lead">
                 Silvercore conçoit des outils pour travailler et échanger sans céder vos données. Tout est chiffré,
-                vos données restent en France, et nous vivons de nos abonnements, pas de la publicité.
+                vos données restent en Europe, et nous vivons de nos abonnements, pas de la publicité.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
