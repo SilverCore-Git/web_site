@@ -12,15 +12,32 @@
 
 /* the lit ground behind UI, in the Silvercore violet (replaces the kit sand/sky/sage grounds on this dark page) */
 :root { --ground-bg: #17143a; --ground-surface: #221d52; --ground-ink: #f4f4f8; --ground-muted: #b7b3d8; --ground-accent: #8d84ff; }
-.hero--centred .hero__window {
-  background:
-    radial-gradient(60% 90% at 50% 0%, rgb(99 86 229 / .55), transparent 70%),
-    linear-gradient(180deg, #1d1848, #0f0d24);
-  border: 1px solid rgb(141 132 255 / .22);
+/* the hero: no picture, the headline very large across the page over a grid of faint dots (the blog
+   covers' grid), a few lit like LEDs (DotField). The grid fades out towards the facts at the foot */
+.hero--statement.hero--wide h1 { font-size: clamp(42px, 6.6vw, 112px); line-height: 1.02; max-width: 17ch;
+  hyphens: manual; -webkit-hyphens: manual; }
+.hero--wide .hero__lead { max-width: 52ch; }
+.hero--wide .hero__facts { position: relative; }
+.dot-field { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background-image: radial-gradient(circle at 9px 9px, rgb(141 132 255 / .15) 2.2px, transparent 2.8px);
+  background-size: 18px 18px;
+  -webkit-mask: linear-gradient(to bottom, #000 72%, transparent 96%); mask: linear-gradient(to bottom, #000 72%, transparent 96%); }
+.dot-field::before { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(55% 60% at 80% 40%, rgb(99 86 229 / .18), transparent 70%); }
+.dot-field i { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #8d84ff; box-shadow: 0 0 10px rgb(141 132 255 / .8); opacity: 0; }
+.dot-field i.is-white { background: #fff; box-shadow: 0 0 10px rgb(255 255 255 / .7); }
+@media (prefers-reduced-motion: no-preference) {
+  .dot-field i { animation: dot-led var(--t) ease-in-out var(--d) infinite; }
 }
-/* the headline breaks between words, never inside one */
-.hero--centred h1 { hyphens: manual; -webkit-hyphens: manual; max-width: 19ch; }
-.h1-mark { display: inline-block; width: .82em; height: .82em; vertical-align: -.08em; border-radius: .2em; }
+@media (prefers-reduced-motion: reduce) { .dot-field i { opacity: .5; } }
+@keyframes dot-led { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 1; } }
+/* a phone: the kit keeps every hero at least one screen tall, which left an empty band under the
+   buttons (the facts are hidden there). This hero takes its content's height instead, with the same
+   space under it as above the next section's heading */
+@media (max-width: 639px) {
+  main > .hero.hero--wide { min-height: 0; padding-bottom: var(--s-8, 48px); }
+}
 
 /* the hero's banner: Europe in dots, the Union in violet, France in white, links arriving at our servers.
    The map fills the lit frame; the caption sits over the Atlantic on the left */
@@ -55,7 +72,6 @@
 @media (max-width: 1023px) { .eu-map__caption { left: var(--s-5); top: var(--s-5); max-width: 24ch; } .eu-map__legend { display: none; } }
 /* a phone: the caption above, the map under it at its own height */
 @media (max-width: 639px) {
-  .hero--centred .eu-map { display: flex; flex-direction: column; flex: none; min-height: 0; }
   .eu-map__caption { position: relative; left: auto; top: auto; max-width: none; padding: 0 var(--s-5) var(--s-8); }
   .eu-map__title { font-size: 22px; }
   .eu-map__live { font-size: 15px; }
@@ -365,7 +381,6 @@ main > section#engagements.is-live > .wrap { position: sticky; top: 0; height: 1
 .service-row + .service-row { margin-top: var(--s-9); }
 .service-row__head { display: flex; align-items: center; gap: var(--s-4); }
 .service-row__head img { width: 48px; height: 48px; border-radius: var(--r-md); }
-.service-row__head .t-label { color: var(--muted); }
 .service-row ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
 .service-row li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
 .service-row li svg { width: 20px; height: 20px; margin-top: 3px; color: var(--ink); }

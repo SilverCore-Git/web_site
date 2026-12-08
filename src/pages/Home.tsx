@@ -3,8 +3,8 @@ import { MAIN_ACTION, SERVICES, FAQS } from '@/src/constants';
 import { QaRows } from '@/src/components/QaRows';
 import { BlogService } from '@/src/services/blogService';
 import { Arrow, formatDate } from '@/src/components/ui';
-import { EuropeMap } from '@/src/components/EuropeMap';
 import { Engagements } from '@/src/components/Engagements';
+import { DotField } from '@/src/components/DotField';
 
 const [note, transfer] = SERVICES;
 
@@ -14,24 +14,30 @@ export function Home() {
 
   return (
     <>
-      {/* HERO: centred. The company in one line, then Europe, with our servers in France, as the banner */}
-      <section className="hero hero--centred" data-enter aria-labelledby="hero-h">
+      {/* HERO: no picture. The headline set very large across the page over the blog covers' grid of dots,
+          a few of them lit in violet like LEDs (DotField); the lead, the buttons, four facts at the foot.
+          The grounds tried before (grid-pulse, the dot logo) are noted for later. */}
+      <section className="hero hero--statement hero--wide" data-enter aria-labelledby="hero-h">
+        <DotField />
         <div className="wrap">
-          <div className="hero-text">
-            <div className="hero__c">
-              <h1 id="hero-h" aria-label="Services souverains et sécurisés">
-                <img className="h1-mark" src="/assets/logo/scoreV2/silvercore_logo.svg" alt="" aria-hidden="true" /> Services souverains et sécurisés
-              </h1>
+          <div className="hero-text hero__in">
+            <div>
+              <h1 id="hero-h">Des outils numériques chiffrés, hébergés en France</h1>
               <p className="hero__lead">
-                Silvercore conçoit des services numériques européens et souverains, pensés d’abord pour la sécurité :
-                chiffrés, hébergés sur nos serveurs en France, sans pisteurs ni revente.
+                Silvercore conçoit des outils pour travailler et échanger sans céder vos données. Tout est chiffré,
+                vos données restent en France, et nous vivons de nos abonnements, pas de la publicité.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
                 <a className="btn btn--secondary" href="#engagements">Lire nos engagements</a>
               </div>
             </div>
-            <EuropeMap />
+            <dl className="hero__facts">
+              <div><dt>Hébergement</dt><dd>En France</dd></div>
+              <div><dt>Chiffrement</dt><dd>De bout en bout</dd></div>
+              <div><dt>Basés à</dt><dd>Lyon</dd></div>
+              <div><dt>Publicité et pisteurs</dt><dd>Aucun</dd></div>
+            </dl>
           </div>
         </div>
       </section>
@@ -45,7 +51,7 @@ export function Home() {
           </div>
           <div className="grid fill">
             <article className="card card--row card--open span-6 service-card">
-              <div className="service-card__head"><img src={note.icon} alt="" width="40" height="40" /><h3>{note.name}</h3><span className="t-label muted">{note.status}</span></div>
+              <div className="service-card__head"><img src={note.icon} alt="" width="40" height="40" /><h3>{note.name}</h3></div>
               <p>Prenez vos notes, classez-les par dossier et écrivez à plusieurs en temps réel. Chaque note est chiffrée.</p>
               <a className="link" href={note.link}>{note.action}</a>
               <div className="panel">
@@ -53,7 +59,7 @@ export function Home() {
               </div>
             </article>
             <article className="card card--row card--open span-6 service-card">
-              <div className="service-card__head"><img src={transfer.icon} alt="" width="40" height="40" /><h3>{transfer.name}</h3><span className="t-label muted">{transfer.status}</span></div>
+              <div className="service-card__head"><img src={transfer.icon} alt="" width="40" height="40" /><h3>{transfer.name}</h3></div>
               <p>Envoyez jusqu’à 10&nbsp;Go par un simple lien. Chiffré de bout en bout, supprimé après 30 jours.</p>
               <a className="link" href={transfer.link}>{transfer.action}</a>
               <div className="panel">

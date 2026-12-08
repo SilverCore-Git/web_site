@@ -13,11 +13,12 @@ function arc([x1, y1]: readonly [number, number]) {
   return `M${x1} ${y1}Q${mx.toFixed(2)} ${my.toFixed(2)} ${x2} ${y2}`;
 }
 
-export function EuropeMap() {
+/** `ground`: the map alone, as the hero's ground (no frame, no caption); otherwise the framed banner */
+export function EuropeMap({ ground = false }: { ground?: boolean }) {
   const [sx, sy] = SERVERS;
 
   return (
-    <div className="hero__window eu-map">
+    <div className={ground ? 'eu-map eu-map--ground' : 'hero__window eu-map'}>
       <svg className="eu-map__svg" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} preserveAspectRatio="xMidYMid slice"
         role="img" aria-label="Carte de l’Europe : les capitales de l’Union européenne reliées par des liens chiffrés aux serveurs de Silvercore, en France">
         <path className="eu-map__dots eu-map__dots--out" d={DOTS_OUT} />
@@ -36,14 +37,14 @@ export function EuropeMap() {
           <circle cx={sx} cy={sy} r=".7" />
         </g>
       </svg>
-      <div className="eu-map__caption">
+      {!ground && <div className="eu-map__caption">
         <p className="eu-map__title">Hébergé en France, protégé par le RGPD.</p>
         <p className="eu-map__live">Depuis toute l’Union européenne, vos données arrivent chiffrées sur nos serveurs en France.</p>
         <ul className="eu-map__legend" aria-hidden="true">
           <li><i className="is-fr"></i>Nos serveurs, en France</li>
           <li><i className="is-eu"></i>Union européenne</li>
         </ul>
-      </div>
+      </div>}
     </div>
   );
 }

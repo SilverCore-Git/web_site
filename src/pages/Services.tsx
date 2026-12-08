@@ -18,10 +18,7 @@ export function Services() {
               <div className="span-5 stack-5">
                 <div className="service-row__head">
                   <img src={s.icon} alt="" width="48" height="48" />
-                  <div>
-                    <h2>{s.name}</h2>
-                    <span className="t-label">{s.status}</span>
-                  </div>
+                  <h2>{s.name}</h2>
                 </div>
                 <p className="t-lead">{s.description}</p>
                 <ul>
