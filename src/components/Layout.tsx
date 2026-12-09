@@ -1,4 +1,5 @@
 import { SERVICES, MAIN_ACTION, STATUS_URL, SOCIALS } from '@/src/constants';
+import { useLocation } from 'react-router-dom';
 import { Arrow } from '@/src/components/ui';
 
 const NAV = [
@@ -8,13 +9,12 @@ const NAV = [
   { name: 'Contact', path: '/contact' },
 ];
 
-function current(path: string): 'page' | undefined {
-  if (typeof window === 'undefined') return undefined;
-  const here = window.location.pathname;
+function current(here: string, path: string): 'page' | undefined {
   return path !== '/' && !path.includes('#') && (here === path || here.startsWith(path + '/')) ? 'page' : undefined;
 }
 
 export function Navbar() {
+  const here = useLocation().pathname; // the router's, so the prerendered page marks the same link
   return (
     <header className="nav">
       <div className="wrap nav__bar">
@@ -24,7 +24,7 @@ export function Navbar() {
         </a>
         <nav className="nav__links" aria-label="Principale">
           <div className="nav__item">
-            <a className="nav__link" href="/services" aria-current={current('/services')}>
+            <a className="nav__link" href="/services" aria-current={current(here, '/services')}>
               Services
               <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </a>
@@ -38,8 +38,8 @@ export function Navbar() {
                 </div>
                 <div className="menu-col span-3">
                   <p className="t-label">Silvercore</p>
-                  <a href="/#engagements">Engagements<span>Chiffrement, France, RGPD</span></a>
-                  <a href="/#souverainete">Souveraineté<span>Vos données en France</span></a>
+                  <a href="/#engagements">Engagements<span>Chiffrement, Europe, RGPD</span></a>
+                  <a href="/#souverainete">Souveraineté<span>Vos données en Europe</span></a>
                   <a href={STATUS_URL}>Statut<span>L’état des serveurs en direct</span></a>
                 </div>
                 <a className="menu-card span-3 start-10" href="/#souverainete">
@@ -47,14 +47,14 @@ export function Navbar() {
                     {SERVICES.map((s) => <img key={s.id} src={s.icon} alt="" width="56" height="56" />)}
                   </div>
                   <span className="t-card">Souverains et européens</span>
-                  <span className="t-small muted">Chiffrés, hébergés sur nos serveurs en France</span>
+                  <span className="t-small muted">Chiffrés, vos données en Europe</span>
                 </a>
               </div>
             </div>
           </div>
           {NAV.map((l) => (
             <div className="nav__item" key={l.path}>
-              <a className="nav__link" href={l.path} aria-current={current(l.path)}>{l.name}</a>
+              <a className="nav__link" href={l.path} aria-current={current(here, l.path)}>{l.name}</a>
             </div>
           ))}
         </nav>
@@ -77,8 +77,8 @@ export function Footer() {
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
-            <h2 id="close-h">Des outils qui restent en France</h2>
-            <p className="t-small muted">Silvernote et Silvertransfert, gratuits pour l’essentiel, chiffrés et hébergés en France.</p>
+            <h2 id="close-h">Des outils qui gardent vos données en Europe</h2>
+            <p className="t-small muted">Silvernote et Silvertransfert, gratuits pour l’essentiel, chiffrés, vos données en Europe.</p>
           </div>
           <a className="btn btn--primary btn--xl btn--wide" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
         </div>
@@ -122,7 +122,7 @@ export function Footer() {
             </div>
           </div>
           <div className="footer__legal">
-            <span>© {year} Silvercore · Hébergé en France</span>
+            <span suppressHydrationWarning>© {year} Silvercore · Vos données en Europe</span>
             <div className="socials">
               <a href={SOCIALS.instagram} aria-label="Instagram"><img src="/assets/kit/icons/instagram.svg" alt="" width="20" height="20" /></a>
               <a href={SOCIALS.discord} aria-label="Discord"><img src="/assets/kit/icons/discord.svg" alt="" width="20" height="20" /></a>

@@ -10,7 +10,7 @@
 # ---------------------------------------------------------------------------------------------
 # Who we are
 #   Silvercore, a French organisation based in Lyon. It builds encrypted digital tools hosted in
-#   France: Silvernote (notes) and Silvertransfert (file transfer).
+#   Europe, at European hosting providers: Silvernote (notes) and Silvertransfert (file transfer).
 #
 # Permitted
 #   - Reading the site to answer a person's question, in search and in AI assistants.

@@ -11,7 +11,7 @@ const EASE_OUT = 'cubic-bezier(.2, .7, .2, 1)';
 const EASE_IN = 'cubic-bezier(.4, 0, .7, .2)';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const html = document.documentElement;
+const html = () => document.documentElement;
 
 /** the blocks of <main> that are on screen now, in reading order */
 function onScreen(skip?: string): HTMLElement[] {
@@ -39,7 +39,7 @@ let entered = false;
 function leave(url: string) {
   if (leaving) return;
   leaving = true;
-  html.classList.add('is-leaving');
+  html().classList.add('is-leaving');
   const blocks = onScreen();
   const step = Math.min(45, 360 / Math.max(blocks.length, 1));
   const anims = blocks.map((el, i) =>
@@ -95,7 +95,7 @@ export function startTransitions() {
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     leaving = false;
-    html.classList.remove('is-leaving');
+    html().classList.remove('is-leaving');
     exits.forEach((an) => an.cancel()); // only ours: the kit's own animations keep running
     exits = [];
   });

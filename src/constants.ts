@@ -36,7 +36,7 @@ export const SERVICES = [
     points: [
       'Chiffrement de bout en bout en AES-256 : personne ne voit vos fichiers, pas même nous.',
       'Le fichier et son lien sont supprimés après 30 jours.',
-      'Hébergé sur nos serveurs en France.',
+      'Vos fichiers restent en Europe, chez des hébergeurs européens.',
     ],
     action: 'Envoyer un fichier',
     link: 'https://www.silvertransfert.fr',
@@ -50,16 +50,17 @@ export const SERVICES = [
     questions (price, account, deleting, help), not the engagements the section above already states. */
 export const FAQ_GROUPS = ['Silvercore', 'Prix et compte', 'Vos données', 'Aide'] as const;
 
-export const FAQS: { question: string; answer: string; group: (typeof FAQ_GROUPS)[number]; home?: boolean }[] = [
+/** `read`: the id of the blog article that goes further (src/data/Blog.json), linked under the answer */
+export const FAQS: { question: string; answer: string; group: (typeof FAQ_GROUPS)[number]; home?: boolean; read?: string }[] = [
   {
     group: 'Silvercore', home: true,
     question: 'Qu’est-ce que Silvercore ?',
-    answer: 'Une organisation française, basée à Lyon, qui conçoit des services numériques chiffrés et hébergés en France. Aujourd’hui : Silvernote pour les notes, Silvertransfert pour les fichiers.',
+    answer: 'Une organisation française, basée à Lyon, qui conçoit des outils numériques souverains : chiffrés, vos données en Europe. Aujourd’hui : Silvernote pour les notes, Silvertransfert pour les fichiers.',
   },
   {
     group: 'Silvercore',
-    question: 'Pourquoi Silvercore plutôt qu’un géant du numérique ?',
-    answer: 'Parce que nous vivons de nos abonnements, pas de vos données : pas de publicité ciblée, pas de pisteurs, pas de revente. Et vos données restent en France, sous le droit européen.',
+    question: 'Pourquoi Silvercore plutôt qu’un géant du numérique ?', read: 'chat-control-danger-silvercore',
+    answer: 'Parce que nous vivons de nos abonnements, pas de vos données : pas de publicité ciblée, pas de pisteurs, pas de revente. Et vos données restent en Europe, sous le droit européen.',
   },
   {
     group: 'Prix et compte', home: true,
@@ -78,13 +79,13 @@ export const FAQS: { question: string; answer: string; group: (typeof FAQ_GROUPS
   },
   {
     group: 'Vos données',
-    question: 'Mes données sont-elles vraiment chiffrées ?',
+    question: 'Mes données sont-elles vraiment chiffrées ?', read: 'chiffrement-de-bout-en-bout-explique',
     answer: 'Oui. Nos services principaux sont chiffrés de bout en bout. Les autres chiffrent vos données dans leurs bases : rien n’est stocké en clair.',
   },
   {
     group: 'Vos données',
-    question: 'Où sont hébergées mes données ?',
-    answer: 'En France, sur nos serveurs. Les rares outils externes que nous utilisons sont français ou européens, et soumis au RGPD.',
+    question: 'Où sont hébergées mes données ?', read: 'pourquoi-heberger-en-france',
+    answer: 'En Europe, chez des hébergeurs européens comme OVHcloud ou Hetzner, hors des géants américains du cloud. Le site silvercore.fr, lui, passe par deux prestataires américains (Cloudflare pour la protection, Formspree pour le formulaire de contact) : la page Confidentialité dit ce qu’ils voient.',
   },
   {
     group: 'Vos données',
@@ -93,7 +94,7 @@ export const FAQS: { question: string; answer: string; group: (typeof FAQ_GROUPS
   },
   {
     group: 'Aide', home: true,
-    question: 'Un service ne répond plus, que faire ?',
+    question: 'Un service ne répond plus, que faire ?', read: 'transparence-totale-status-page',
     answer: 'Regardez d’abord la page d’état : elle suit nos serveurs, nos API et nos bases en direct. Si rien n’y est signalé, écrivez-nous.',
   },
   {

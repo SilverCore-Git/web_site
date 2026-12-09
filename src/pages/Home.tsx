@@ -33,7 +33,7 @@ export function Home() {
               </div>
             </div>
             <dl className="hero__facts">
-              <div><dt>Hébergement</dt><dd>En France</dd></div>
+              <div><dt>Vos données</dt><dd>En Europe</dd></div>
               <div><dt>Chiffrement</dt><dd>De bout en bout</dd></div>
               <div><dt>Basés à</dt><dd>Lyon</dd></div>
               <div><dt>Publicité et pisteurs</dt><dd>Aucun</dd></div>
@@ -78,9 +78,9 @@ export function Home() {
           <h2 id="souverainete-h" className="mo-lt__type statement__type">Vos données relèvent du droit européen</h2>
           <p className="t-lead statement__lead">
             Une donnée confiée à un cloud américain peut être réclamée par la justice américaine, même stockée en Europe.
-            Les nôtres restent en France, hors des géants américains du cloud.
+            Les nôtres restent en Europe, chez des hébergeurs européens, hors des géants américains du cloud.
           </p>
-          <a className="link" href="/blog/pourquoi-heberger-en-france">Lire pourquoi nous hébergeons en France</a>
+          <a className="link" href="/blog/cloud-act-serveur-europe-ne-suffit-pas">Lire pourquoi un serveur en Europe ne suffit pas</a>
         </div>
       </section>
 

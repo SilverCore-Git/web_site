@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { BlogService } from '@/src/services/blogService';
 import { formatDate, Arrow } from '@/src/components/ui';
 import { usePageMeta, SITE_URL } from '@/src/seo';
+import { authorOf } from '@/src/data/authors';
 
 /* AN ARTICLE: the head as on every page of the site (back link, title, standfirst, one line of facts) with
    the cover beside it (as the blog page's lead article: text 7 columns, picture 5), then two columns: the contents on the left, held in view while reading, with the
@@ -63,7 +64,8 @@ function useCurrent(ids: string[]) {
 export function BlogPost() {
   const { id } = useParams();
   const post = BlogService.getPostById(id || '');
-  usePageMeta(post ? {
+  const author = post ? authorOf(post.author) : null;
+  usePageMeta(post && author ? {
     title: `${post.title} · Silvercore`,
     description: post.excerpt,
     path: `/blog/${post.id}`,
@@ -74,9 +76,13 @@ export function BlogPost() {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
+      dateModified: BlogService.lastChange(post),
       inLanguage: 'fr-FR',
       mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
-      author: { '@type': 'Organization', name: post.author, url: SITE_URL },
+      author: author.person
+        ? { '@type': 'Person', name: author.name, ...(author.role && { jobTitle: author.role }), ...(author.url && { url: author.url }),
+            worksFor: { '@type': 'Organization', name: 'Silvercore', url: SITE_URL } }
+        : { '@type': 'Organization', name: author.name, url: SITE_URL },
       publisher: { '@type': 'Organization', name: 'Silvercore', logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/logo/scoreV2/silvercore_logo.png` } },
       image: `${SITE_URL}/assets/img/og-banner.png`,
     },
@@ -110,6 +116,8 @@ function Article({ post, next, sections }: {
   sections: { title: string; id: string }[];
 }) {
   const current = useCurrent(sections.map((x) => x.id));
+  const author = authorOf(post.author);
+  const updated = BlogService.lastChange(post) !== post.date ? BlogService.lastChange(post) : null;
   const heading = (Tag: 'h2' | 'h3') => ({ children }: { children?: React.ReactNode }) =>
     <Tag id={slug(textOf(children))}>{children}</Tag>;
 
@@ -124,7 +132,9 @@ function Article({ post, next, sections }: {
               <p className="post-head__excerpt">{fr(post.excerpt)}</p>
               <p className="post-head__facts">
                 <span className="post-card__cat">{post.category}</span>
+                {author.person && <span>Par {author.name}</span>}
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {updated && <span>Mis à jour le <time dateTime={updated}>{formatDate(updated)}</time></span>}
                 <span>{BlogService.readingMinutes(post)} min de lecture</span>
               </p>
             </div>
@@ -154,7 +164,12 @@ function Article({ post, next, sections }: {
                 <Markdown remarkPlugins={[remarkGfm]} components={{ h2: heading('h2'), h3: heading('h3') }}>{fr(post.content)}</Markdown>
               </div>
               <footer className="post-end">
-                <p className="post-end__by">Écrit par l’{post.author.replace(/^Équipe/, 'équipe')}, publié le {formatDate(post.date)}.</p>
+                <p className="post-end__by">
+                  {author.person
+                    ? <>Écrit par {author.url ? <a href={author.url}>{author.name}</a> : author.name}{author.role && <>, {author.role}</>}</>
+                    : <>Écrit par l’{author.name.replace(/^Équipe/, 'équipe')}</>}
+                  , publié le {formatDate(post.date)}{updated && <>, mis à jour le {formatDate(updated)}</>}.
+                </p>
                 <div className="post-end__links">
                   <a className="btn btn--secondary" href="/contact">Une question ? Écrivez-nous</a>
                   <a className="link" href="/blog">Tous les articles</a>

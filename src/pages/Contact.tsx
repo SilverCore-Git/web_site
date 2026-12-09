@@ -132,7 +132,7 @@ export function Contact() {
                 </div>
                 <div className="btn-row"><button className="btn btn--primary" type="submit">Envoyer le message<Arrow /></button></div>
                 <p className="form__status" role="status" data-form-status></p>
-                <p className="contact-form__note">Votre nom, votre e-mail et votre message servent seulement à vous répondre.</p>
+                <p className="contact-form__note">Votre nom, votre e-mail et votre message servent seulement à vous répondre. Ils passent par Formspree, un prestataire américain (<a href="/privacy">en savoir plus</a>) : pour l’éviter, écrivez-nous directement par e-mail.</p>
               </form>
             </div>
           </div>

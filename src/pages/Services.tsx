@@ -3,14 +3,14 @@ import { SERVICES } from '@/src/constants';
 import { Check, PageHead } from '@/src/components/ui';
 
 export function Services() {
-  usePageMeta({ title: 'Services : notes et transferts de fichiers chiffrés · Silvercore', description: 'Silvernote pour des notes chiffrées et partagées, Silvertransfert pour envoyer jusqu’à 10 Go chiffrés de bout en bout. Gratuits, hébergés en France.', path: '/services' });
+  usePageMeta({ title: 'Services : notes et transferts de fichiers chiffrés · Silvercore', description: 'Silvernote pour des notes chiffrées et partagées, Silvertransfert pour envoyer jusqu’à 10 Go chiffrés de bout en bout. Gratuits, vos données en Europe.', path: '/services' });
   return (
     <section className="section section--page" aria-labelledby="services-h">
       <div className="wrap">
         <PageHead
           id="services-h"
           title="Les services Silvercore"
-          lead="Des services européens et souverains, pensés pour la sécurité : chiffrés et hébergés sur nos serveurs en France. Chacun a une version gratuite, et des options en plus par abonnement."
+          lead="Des services européens et souverains, pensés pour la sécurité : chiffrés, vos données restent en Europe, chez des hébergeurs européens. Chacun a une version gratuite, et des options en plus par abonnement."
         />
         <div className="stack-services">
           {SERVICES.map((s) => (

@@ -9,7 +9,7 @@ export function Legal() {
       <div className="wrap">
         <div className="grid grid--top">
           <div className="span-5">
-            <PageHead id="legal-h" title="Mentions légales" lead="Dernière mise à jour : 6 décembre 2025" />
+            <PageHead id="legal-h" title="Mentions légales" lead="Dernière mise à jour : 9 décembre 2026" />
           </div>
           <div className="span-6 start-7 legal">
             <h2>1. Éditeur du site</h2>
@@ -18,9 +18,9 @@ export function Legal() {
             <p>Email : <a href="mailto:contact@silvercore.fr">contact@silvercore.fr</a></p>
 
             <h2>2. Hébergeur</h2>
-            <p>Le site est auto-hébergé par Silvercore.</p>
+            <p>Le site est hébergé par Silvercore, sur ses propres serveurs.</p>
             <p>Adresse : 69004 - Lyon - France</p>
-            <p>Protection et sécurité renforcées via Cloudflare (anti-bot, anti-DDoS, cache, proxy).</p>
+            <p>Le site passe par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis) pour sa protection contre les attaques et les robots, et pour son cache.</p>
 
             <h2>3. Responsabilité</h2>
             <ul>
@@ -30,13 +30,12 @@ export function Legal() {
             </ul>
 
             <h2>4. Données personnelles</h2>
-            <p>Lorsque vous utilisez le formulaire de contact, nous collectons les informations suivantes : nom, email et message.</p>
-            <p>Ces données sont utilisées uniquement pour répondre à vos demandes et ne sont pas partagées avec des tiers. Elles sont conservées pendant la durée nécessaire au traitement, puis supprimées.</p>
-            <p>Les logs techniques collectés par le serveur et Cloudflare sont utilisés uniquement à des fins de sécurité et ne sont pas exploités par Silvercore.</p>
-            <p>Conformément au RGPD, vous disposez des droits d’accès, de rectification, de suppression, d’opposition et de limitation du traitement de vos données personnelles.</p>
+            <p>Lorsque vous utilisez le formulaire de contact, votre nom, votre e-mail et votre message nous parviennent par Formspree (société américaine). Ils servent uniquement à vous répondre, puis sont supprimés.</p>
+            <p>Les journaux techniques de nos serveurs et de Cloudflare servent uniquement à la sécurité. Les visites sont comptées sans cookie, par un outil que nous hébergeons nous-mêmes.</p>
+            <p>Le détail, outil par outil, et vos droits au titre du RGPD sont dans la <a href="/privacy">politique de confidentialité</a>.</p>
 
             <h2>5. Cookies</h2>
-            <p>Aucun cookie publicitaire, marketing ou de suivi personnel n’est utilisé.</p>
+            <p>Le site ne dépose aucun cookie. Seul Cloudflare peut déposer un cookie technique de sécurité.</p>
 
             <h2>6. Contact</h2>
             <ul>

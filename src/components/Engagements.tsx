@@ -68,13 +68,13 @@ function SkEncrypt() {
   );
 }
 
-/* 02: everything flows to servers inside France; the line towards a foreign cloud stops at the border */
+/* 02: everything flows to servers inside Europe (at European hosts); the line towards a foreign cloud stops at the border */
 function SkFrance() {
   const rows = [['Vos contenus', 92], ['Vos comptes', 152], ['Site et blog', 212]] as const;
   return (
-    <svg className="eng-sk" viewBox="0 0 520 340" role="img" aria-label="Vos contenus, vos comptes et le site arrivent sur nos serveurs en France. La liaison vers un cloud américain ou chinois s’arrête à la frontière.">
+    <svg className="eng-sk" viewBox="0 0 520 340" role="img" aria-label="Vos contenus, vos comptes et le site arrivent sur nos serveurs en Europe. La liaison vers un cloud américain ou chinois s’arrête à la frontière.">
       <rect className="sk-border" x="20" y="40" width="318" height="262" rx="24" />
-      <text className="sk-tag" x="42" y="70">France</text>
+      <text className="sk-tag" x="42" y="70">Europe</text>
       {rows.map(([label, y], i) => (
         <g key={label}>
           <line className="sk-wire" x1="160" y1={y + 18} x2="226" y2="170" />
@@ -233,19 +233,19 @@ const RULES: Rule[] = [
   {
     title: 'Chiffrer avant de stocker',
     body: 'Ce que vous nous confiez est chiffré : de bout en bout quand c’est techniquement possible, sinon dans nos bases.',
-    practice: 'Avec le chiffrement de bout en bout, même nous ne pouvons pas lire vos contenus.',
+    practice: <>Avec le chiffrement de bout en bout, même nous ne pouvons pas lire vos contenus. <a href="/blog/chiffrement-de-bout-en-bout-explique">Comment ça marche</a></>,
     Sk: SkEncrypt,
   },
   {
-    title: 'Garder vos données en France',
-    body: 'Nos serveurs sont en France, hors des géants américains ou chinois du cloud. Les rares outils externes sont français ou européens.',
-    practice: 'Rien de ce que vous nous confiez ne passe par un cloud américain ou chinois.',
+    title: 'Garder vos données en Europe',
+    body: 'Nos serveurs sont en Europe, chez des hébergeurs européens, hors des géants américains ou chinois du cloud. Vos données relèvent du droit européen.',
+    practice: <>Rien de ce que vous nous confiez ne passe par un cloud américain ou chinois. <a href="/blog/pourquoi-heberger-en-france">Pourquoi nous hébergeons en Europe</a></>,
     Sk: SkFrance,
   },
   {
     title: 'Vivre de nos abonnements, pas de vos données',
     body: 'Pas de publicité ciblée, pas de pisteurs, jamais de revente. Ceux qui nous financent sont nos abonnés, pas des annonceurs.',
-    practice: 'Ce site ne collecte aucune donnée personnelle quand vous le parcourez.',
+    practice: 'Ce site ne dépose aucun cookie et compte ses visites sans vous suivre.',
     Sk: SkFunding,
   },
   {
@@ -263,7 +263,7 @@ const RULES: Rule[] = [
   {
     title: 'Dire ce qui se passe',
     body: 'Pannes, maintenances, choix techniques : nous les publions plutôt que de les taire.',
-    practice: <>La <a href={STATUS_URL}>page d’état</a> suit en direct nos serveurs, nos API et nos bases.</>,
+    practice: <>La <a href={STATUS_URL}>page d’état</a> suit en direct nos serveurs, nos API et nos bases (<a href="/blog/transparence-totale-status-page">pourquoi nous l’avons ouverte</a>).</>,
     Sk: SkPublish,
   },
   {

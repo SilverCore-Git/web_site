@@ -132,6 +132,29 @@ def letter(x, y):
     if y > Y + 290: return DIM if (int(x / S) + int(y / S)) % 2 == 0 else None
     return None
 
+# ---- 7. Cloud Act: a server rack in Europe, a dotted border, and the line from a server abroad
+#      that crosses the border and reaches it anyway. Kept within x 420..1200, so the article page's
+#      near-square crop of the cover still shows all of it.
+def cloud_act(x, y):
+    # the rack: three units, a white LED and a vent on each
+    for top in (330, 488, 646):
+        r = rrect(x, y, 420, top, 320, 136, 22)
+        if r <= 0:
+            if r > -24: return VIO
+            if math.hypot(x - 484, y - (top + 68)) <= 22: return WHITE
+            if abs(y - (top + 68)) <= 10 and 560 <= x <= 690: return DIM
+            return None
+    # the border, every other dot
+    if abs(x - 900) <= 9 and 180 <= y <= 900: return DIM if int(y / S) % 2 == 0 else None
+    # the server abroad, dim
+    r = rrect(x, y, 1040, 480, 160, 160, 22)
+    if r <= 0: return DIM if r > -24 or math.hypot(x - 1120, y - 560) <= 22 else None
+    # the line: dim abroad, violet once inside, a white point where it crosses
+    if abs(y - 560) <= 10 and 740 < x < 1040:
+        if abs(x - 900) <= 20: return WHITE
+        return VIO if x < 900 else DIM
+    return None
+
 OUT = sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 render('chiffrement', lock, 'Un cadenas en points violets')
@@ -140,3 +163,4 @@ render('etat', status, 'Des barres de disponibilité et une ligne de pouls')
 render('site', site, 'Une fenêtre de navigateur dessinée en points')
 render('bun', watch, 'Un chronomètre en points, l’aiguille en blanc')
 render('chat-control', letter, 'Une lettre scellée traversée par une ligne de balayage')
+render('cloud-act', cloud_act, 'Un serveur en Europe, relié par une ligne qui franchit la frontière à un serveur à l’étranger')

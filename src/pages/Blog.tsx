@@ -19,7 +19,9 @@ export function Blog() {
   return (
     <section className="section section--page" aria-labelledby="blog-h">
       <div className="wrap">
-        <PageHead id="blog-h" title="Le blog de Silvercore" lead="Vie privée, chiffrement, hébergement et nouvelles de nos services." />
+        <PageHead id="blog-h" title="Le blog de Silvercore" lead="Vie privée, chiffrement, hébergement et nouvelles de nos services.">
+          <a className="link" href="/blog/rss.xml">Suivre le blog par RSS</a>
+        </PageHead>
 
         {lead && (
           <a className="post-lead" href={`/blog/${lead.id}`}>

@@ -5,31 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <!-- the home page's; every other page sets its own from src/seo.ts -->
-    <title>Silvercore : services européens chiffrés, hébergés en France</title>
-    <meta name="description" content="Silvernote pour vos notes, Silvertransfert pour vos fichiers : des services européens et souverains, chiffrés et hébergés en France, sans pub ni pisteurs." />
+    <title>Silvercore : outils numériques souverains, vos données en Europe</title>
+    <meta name="description" content="Silvernote pour vos notes, Silvertransfert pour vos fichiers : des outils européens et souverains, chiffrés, vos données en Europe, sans pub ni pisteurs." />
     <meta name="author" content="Silvercore" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.silvercore.fr/" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Le blog de Silvercore" href="https://www.silvercore.fr/blog/rss.xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Silvercore" />
     <meta property="og:title" content="Silvercore : services européens et souverains" />
-    <meta property="og:description" content="Notes et fichiers chiffrés, sur nos serveurs en France. Gratuits pour l’essentiel, sans publicité, sans pisteurs et sans revente de vos données." />
+    <meta property="og:description" content="Notes et fichiers chiffrés, vos données en Europe, chez des hébergeurs européens. Gratuits pour l’essentiel, sans publicité, sans pisteurs et sans revente de vos données." />
     <meta property="og:url" content="https://www.silvercore.fr/" />
     <meta property="og:image" content="https://www.silvercore.fr/assets/img/og-banner.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Silvercore, services européens et souverains : l’Europe en points violets, reliée à nos serveurs en France" />
+    <meta property="og:image:alt" content="Silvercore, services européens et souverains : l’Europe en points violets, reliée à nos serveurs" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Silvercore : services européens et souverains" />
-    <meta name="twitter:description" content="Notes et fichiers chiffrés, sur nos serveurs en France. Gratuits pour l’essentiel, sans publicité, sans pisteurs et sans revente de vos données." />
+    <meta name="twitter:description" content="Notes et fichiers chiffrés, vos données en Europe, chez des hébergeurs européens. Gratuits pour l’essentiel, sans publicité, sans pisteurs et sans revente de vos données." />
     <meta name="twitter:image" content="https://www.silvercore.fr/assets/img/og-banner.png" />
-    <meta name="twitter:image:alt" content="Silvercore, services européens et souverains : l’Europe en points violets, reliée à nos serveurs en France" />
+    <meta name="twitter:image:alt" content="Silvercore, services européens et souverains : l’Europe en points violets, reliée à nos serveurs" />
 
     <meta name="theme-color" content="#0b0b12" />
     <meta name="site-kind" content="software" />
@@ -46,13 +47,13 @@
             "url": "https://www.silvercore.fr/",
             "logo": { "@type": "ImageObject", "url": "https://www.silvercore.fr/assets/logo/scoreV2/silvercore_logo.png", "width": 1200, "height": 1200 },
             "image": "https://www.silvercore.fr/assets/img/og-banner.png",
-            "description": "Silvercore conçoit des services numériques européens et souverains, centrés sur la sécurité : Silvernote pour les notes, Silvertransfert pour les fichiers, chiffrés et hébergés sur ses serveurs en France.",
+            "description": "Silvercore conçoit des services numériques européens et souverains, centrés sur la sécurité : Silvernote pour les notes, Silvertransfert pour les fichiers, chiffrés et hébergés en Europe, chez des hébergeurs européens.",
             "foundingLocation": {
               "@type": "Place",
               "address": { "@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR" }
             },
             "areaServed": { "@type": "Place", "name": "Union européenne" },
-            "knowsAbout": ["chiffrement de bout en bout", "souveraineté numérique", "RGPD", "hébergement en France"],
+            "knowsAbout": ["chiffrement de bout en bout", "souveraineté numérique", "RGPD", "hébergement en Europe"],
             "contactPoint": [
               { "@type": "ContactPoint", "contactType": "customer support", "email": "support@silvercore.fr", "availableLanguage": ["French"] },
               { "@type": "ContactPoint", "contactType": "general inquiries", "email": "contact@silvercore.fr", "availableLanguage": ["French"] }
@@ -97,10 +98,8 @@
 
     <script defer src="https://u.silvercore.fr/script.js" data-website-id="f4e27a66-7b5b-41f6-beb4-25c37f35f678"></script>
 
-    <!-- design system (tasteskill kit in public/assets/kit): fonts, kit CSS, then the dealt palette -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- design system (tasteskill kit in public/assets/kit): kit CSS, then the dealt palette. The fonts are
+         served from this site (Fontsource packages, imported in src/main.tsx): no call to Google. -->
     <link rel="stylesheet" href="/assets/kit/system.css" />
     <link rel="stylesheet" href="/assets/kit/ui/cards.css" />
     <link rel="stylesheet" href="/assets/kit/motion/motion.css" />
@@ -113,14 +112,16 @@
         --p-accent: #6356e5; --p-accent-ink: #ffffff; --p-action: #6356e5; --p-action-ink: #ffffff;
         --p-inv-bg: #f4f4f8; --p-inv-surface: #e1e1e6; --p-inv-ink: #0b0b12; --p-inv-muted: #58585f;
         --p-inv-accent: #6356e5; --p-inv-accent-ink: #ffffff; --p-inv-action: #6356e5; --p-inv-action-ink: #ffffff;
-        --font-display: "Funnel Display", system-ui, sans-serif;
-        --font-text: "Funnel Sans", system-ui, sans-serif;
+        --font-display: "Funnel Display Variable", "Funnel Display", system-ui, sans-serif;
+        --font-text: "Funnel Sans Variable", "Funnel Sans", system-ui, sans-serif;
         --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
         --display-weight: 400;
         --display-tracking: -0.03em;
         --display-tracking-xl: -0.04em;
         --ly-scale: 0.98;
       }
+      /* the prerendered page waits, hidden, for its entrance (public/boot.js, src/App.tsx) */
+      html.is-booting #root { visibility: hidden; }
     </style>
     <link rel="stylesheet" href="/assets/kit/ui/base.css" />
     <link rel="stylesheet" href="/assets/kit/ui/window/fragment.css" />
@@ -129,9 +130,8 @@
     <link rel="stylesheet" href="/assets/kit/ui/toggles/fragment.css" />
     <link rel="stylesheet" href="/assets/kit/ui/checklist/fragment.css" />
     <link rel="stylesheet" href="/assets/kit/diagrams/diagram.css" />
-    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script src="/boot.js"></script>
     <script src="/assets/kit/backgrounds/backgrounds.js"></script>
-    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
     <link rel="modulepreload" href="/assets/kit/moments/moments.js" />
     <link rel="modulepreload" href="/assets/kit/moments/lib.js" />
     <link rel="modulepreload" href="/assets/kit/moments/liquid-type/moment.js" />

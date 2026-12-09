@@ -39,9 +39,9 @@ export function EuropeMap({ ground = false }: { ground?: boolean }) {
       </svg>
       {!ground && <div className="eu-map__caption">
         <p className="eu-map__title">Hébergé en France, protégé par le RGPD.</p>
-        <p className="eu-map__live">Depuis toute l’Union européenne, vos données arrivent chiffrées sur nos serveurs en France.</p>
+        <p className="eu-map__live">Depuis toute l’Union européenne, vos données arrivent chiffrées sur nos serveurs en Europe.</p>
         <ul className="eu-map__legend" aria-hidden="true">
-          <li><i className="is-fr"></i>Nos serveurs, en France</li>
+          <li><i className="is-fr"></i>Nos serveurs, en Europe</li>
           <li><i className="is-eu"></i>Union européenne</li>
         </ul>
       </div>}

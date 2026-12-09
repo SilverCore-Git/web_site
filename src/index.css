@@ -572,6 +572,12 @@ main > section.post-next { margin-top: var(--s-10, 128px); }
 .qa__a { grid-column: 2; margin: 0; max-width: 60ch; font-size: 16px; line-height: 24px; color: color-mix(in oklab, var(--ink) 84%, var(--bg)); text-wrap: pretty; }
 .qa__a a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-underline-offset: 3px; }
 .qa__a a:hover { color: var(--accent); }
+.qa__a p { margin: 0; }
+/* the article that goes further, under the answer: its title, a label before it */
+.qa__a .qa__read { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s-3); margin-top: var(--s-3);
+  text-decoration: none; color: var(--ink); font-weight: 500; }
+.qa__a .qa__read .t-label { color: var(--accent); }
+.qa__a .qa__read:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 1024px) {
   .qa__row { grid-template-columns: 40px minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter, 24px); align-items: baseline; }
   .qa__n { grid-column: 1; }
@@ -599,3 +605,9 @@ main > section.post-next { margin-top: var(--s-10, 128px); }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
 }
+
+/* 404 (src/pages/NotFound.tsx): the ways on, in a row that wraps */
+.notfound__links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+
+/* a link under a page head (the blog's RSS) keeps its own width */
+.page-head > .link { justify-self: start; }

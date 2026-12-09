@@ -1,4 +1,5 @@
 import { STATUS_URL, SOCIALS } from '@/src/constants';
+import { BlogService } from '@/src/services/blogService';
 
 /* The questions as numbered rows: the number and the question on the left, the answer on the right,
    every answer open (no accordion), a hairline between rows. Used on the home page and on /faq. */
@@ -25,7 +26,7 @@ function withLinks(text: string) {
 }
 
 export function QaRows({ items, start = 1, level = 3 }: {
-  items: { question: string; answer: string }[]; start?: number; level?: 2 | 3;
+  items: { question: string; answer: string; read?: string }[]; start?: number; level?: 2 | 3;
 }) {
   const H = level === 2 ? 'h2' : 'h3';
   return (
@@ -34,9 +35,19 @@ export function QaRows({ items, start = 1, level = 3 }: {
         <li className="qa__row" key={f.question}>
           <span className="qa__n" aria-hidden="true">{String(start + i).padStart(2, '0')}</span>
           <H className="qa__q">{f.question}</H>
-          <p className="qa__a">{withLinks(f.answer)}</p>
+          <div className="qa__a">
+            <p>{withLinks(f.answer)}</p>
+            {f.read && <ReadMore id={f.read} />}
+          </div>
         </li>
       ))}
     </ol>
   );
+}
+
+/** the article that goes further than the answer; nothing when the article is gone */
+function ReadMore({ id }: { id: string }) {
+  const post = BlogService.getPostById(id);
+  if (!post) return null;
+  return <a className="qa__read" href={`/blog/${post.id}`}><span className="t-label">À lire</span>{post.title}</a>;
 }
