@@ -17,7 +17,7 @@ export function Home() {
       {/* HERO: no picture. The headline set very large across the page over the blog covers' grid of dots,
           a few of them lit in violet like LEDs (DotField); the lead, the buttons, four facts at the foot.
           The grounds tried before (grid-pulse, the dot logo) are noted for later. */}
-      <section className="hero hero--statement hero--wide" data-enter aria-labelledby="hero-h">
+      <section className="hero hero--statement hero--wide" data-intro aria-labelledby="hero-h">
         <DotField />
         <div className="wrap">
           <div className="hero-text hero__in">
