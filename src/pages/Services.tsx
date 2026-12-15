@@ -10,7 +10,7 @@ export function Services() {
         <PageHead
           id="services-h"
           title="Les services Silvercore"
-          lead="Des services européens et souverains, pensés pour la sécurité : chiffrés, vos données restent en Europe, chez des hébergeurs européens. Chacun a une version gratuite, et des options en plus par abonnement."
+          lead="Des services européens et souverains, pensés pour la sécurité : chiffrés, vos données restent en Europe, chez des hébergeurs européens."
         />
         <div className="stack-services">
           {SERVICES.map((s) => (

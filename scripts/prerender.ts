@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 const DIST = 'dist';
 const { render, posts, SITE_URL } = await import(join(process.cwd(), 'dist-ssr/entry-server.js'));
 
-const PAGES = ['/', '/services', '/blog', '/faq', '/contact', '/legal', '/privacy'];
+const PAGES = ['/', '/services', '/blog', '/faq', '/a-propos', '/contact', '/legal', '/privacy'];
 const routes: string[] = [...PAGES, ...(posts as { id: string }[]).map((p) => `/blog/${p.id}`)];
 
 const template = await readFile(join(DIST, 'index.html'), 'utf8');

@@ -5,6 +5,7 @@ import { Home } from '@/src/pages/Home';
 import { Services } from '@/src/pages/Services';
 import { Blog } from '@/src/pages/Blog';
 import { FAQ } from '@/src/pages/FAQ';
+import { About } from '@/src/pages/About';
 import { Contact } from '@/src/pages/Contact';
 import { Legal } from '@/src/pages/Legal';
 import { Privacy } from '@/src/pages/Privacy';
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPostRoute />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/a-propos" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/legal" element={<Legal />} />
             <Route path="/privacy" element={<Privacy />} />

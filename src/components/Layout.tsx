@@ -6,6 +6,7 @@ const NAV = [
   { name: 'Engagements', path: '/#engagements' },
   { name: 'Blog', path: '/blog' },
   { name: 'FAQ', path: '/faq' },
+  { name: 'À propos', path: '/a-propos' },
   { name: 'Contact', path: '/contact' },
 ];
 
@@ -38,6 +39,7 @@ export function Navbar() {
                 </div>
                 <div className="menu-col span-3">
                   <p className="t-label">Silvercore</p>
+                  <a href="/a-propos">À propos<span>Qui nous sommes, d’où nous venons</span></a>
                   <a href="/#engagements">Engagements<span>Chiffrement, Europe, RGPD</span></a>
                   <a href="/#souverainete">Souveraineté<span>Vos données en Europe</span></a>
                   <a href={STATUS_URL}>Statut<span>L’état des serveurs en direct</span></a>
@@ -100,6 +102,7 @@ export function Footer() {
             <div className="span-2 footer__col">
               <h3>Silvercore</h3>
               <ul>
+                <li><a href="/a-propos">À propos</a></li>
                 <li><a href="/#engagements">Engagements</a></li>
                 <li><a href="/blog">Blog</a></li>
                 <li><a href="/faq">FAQ</a></li>

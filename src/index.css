@@ -619,3 +619,159 @@ main > section.post-next { margin-top: var(--s-10, 128px); }
 /* the home hero's title while it enters, word by word: each word rises out of its own mask */
 .in-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .in-w__in { display: inline-block; }
+
+
+/* ------------------------------------------------------------------ À propos: a route in four steps
+   A spine runs down the left of every step (.flow-step, on the .wrap's left line) and fills in violet
+   as the page passes it (--fill, from About.tsx); each step's node lights when reached. The content sits
+   --rail to the right of the spine. A pill at the foot of the screen (.flow-hud) follows the steps. */
+/* the hero: the words at the top, the map of the four steps at the foot; the map's line turns down at
+   the first station into the steps' spine (same x: the .wrap's left line + 7px) */
+.about-hero { overflow: hidden; }
+.about-hero__glow { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(40% 50% at 8% 100%, rgb(99 86 229 / .32), transparent 70%), radial-gradient(45% 55% at 92% 10%, rgb(99 86 229 / .16), transparent 70%); }
+.about-hero__in { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
+.about-hero__kicker { color: var(--ground-accent); margin: 0 0 var(--s-5); letter-spacing: .08em; text-transform: uppercase; }
+.about-hero h1 { font-size: clamp(38px, 4.6vw, 76px); line-height: 1.04; max-width: 28ch; }
+.about-hero .hero__lead { max-width: 72ch; }
+
+/* the map: a track across the top of the four stations, a node on it over each; the same layout for
+   all four. Under the stations, a line starts on the track's x (the .wrap's left line + 7px) and runs
+   to the hero's foot, where the steps' spine takes over. It never crosses a station's words. */
+.about-route { position: relative; padding-bottom: var(--s-6); }
+.about-route__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.about-route__track { position: absolute; left: 7px; right: 0; top: 7px; height: 2px; background: var(--line-strong); transform-origin: left; }
+.about-route__track::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #8d84ff, #6356e5 35%, transparent 90%); }
+.about-route__drop { position: absolute; left: 7px; bottom: calc(-1 * (var(--hpadb) + var(--bar, 0px)) - 2px); width: 2px;
+  height: calc(var(--s-6) - 8px + var(--hpadb) + var(--bar, 0px) + 2px);
+  background: linear-gradient(to bottom, transparent, #8d84ff 30%, #6356e5); transform-origin: top; box-shadow: 0 0 14px rgb(141 132 255 / .45); }
+.about-route__st a { position: relative; display: grid; align-content: start; gap: 6px; height: 100%; padding: 32px var(--s-4) 0 0; color: inherit; text-decoration: none;
+  transition: transform var(--dur) var(--ease); }
+.about-route__node { position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
+  background: var(--bg); border: 2px solid #8d84ff; transition: background .3s var(--ease), box-shadow .3s var(--ease); }
+.about-route__st:first-child .about-route__node { background: #6356e5; box-shadow: 0 0 0 6px rgb(99 86 229 / .2), 0 0 18px rgb(141 132 255 / .7); }
+.about-route__st .flow-n { color: #8d84ff; }
+.about-route__st b { font-weight: 500; font-size: var(--t-card); line-height: 1.25; }
+.about-route__st small { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.about-route__st a:hover { transform: translateY(-2px); }
+.about-route__st a:hover .about-route__node { background: #6356e5; box-shadow: 0 0 14px rgb(141 132 255 / .7); }
+.about-route__st a:hover b { color: #c6c1ff; }
+.about-route__st a:focus-visible { outline: 2px solid #8d84ff; outline-offset: 4px; border-radius: 6px; }
+
+/* the entrance: the track draws across, the stations arrive, the line turns down into the page */
+.about-route:not(.is-in) .about-route__st { opacity: 0; transform: translateY(12px); }
+.about-route:not(.is-in) .about-route__track { transform: scaleX(0); }
+.about-route:not(.is-in) .about-route__drop { transform: scaleY(0); }
+.about-route.is-in .about-route__track { transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); }
+.about-route.is-in .about-route__st { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(.25s + var(--i) * .2s); }
+.about-route.is-in .about-route__drop { transition: transform .8s cubic-bezier(.65, 0, .35, 1) 1.2s; }
+@media (prefers-reduced-motion: reduce) { .about-route.is-in :is(.about-route__st, .about-route__track, .about-route__drop) { transition: none; } }
+
+@media (max-width: 1023px) {
+  .about-route { padding-bottom: 0; }
+  .about-route__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+  .about-route__track, .about-route__drop { display: none; }
+}
+@media (max-width: 639px) {
+  .about-hero h1 { font-size: clamp(32px, 8.6vw, 40px); }
+  .about-route__list { row-gap: var(--s-4); }
+  .about-route__st small { display: none; }
+}
+
+.flow-step { --rail: 72px; --spine-x: calc((100% - min(100% - 2 * var(--gut), var(--container))) / 2 + 7px); }
+.flow-step > .wrap { padding-left: var(--rail); box-sizing: border-box; }
+.flow-step::before, .flow-step::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--spine-x); width: 2px; z-index: 0; pointer-events: none; }
+.flow-step::before { background: var(--line); }
+.flow-step::after { background: linear-gradient(to bottom, #6356e5, #8d84ff); transform-origin: top; transform: scaleY(var(--fill, 0));
+  box-shadow: 0 0 14px rgb(141 132 255 / .55); }
+
+.flow-head { position: relative; display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-5);
+  font: 500 13px/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.flow-n { font: 500 13px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--muted); transition: color .4s var(--ease); }
+.flow-node { position: absolute; left: calc(-1 * var(--rail)); top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line-strong); box-sizing: border-box; z-index: 2;
+  transition: background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease); }
+.flow-step.is-reached .flow-head { color: var(--ink); }
+.flow-step.is-reached .flow-head .flow-n { color: #8d84ff; }
+.flow-step.is-reached .flow-node { background: #6356e5; border-color: #8d84ff; transform: scale(1.15);
+  box-shadow: 0 0 0 6px rgb(99 86 229 / .18), 0 0 18px rgb(141 132 255 / .7); }
+
+/* 01 mission */
+.about-mission .mo-wh__text { font-size: clamp(30px, 3.4vw, 56px); line-height: 1.12; max-width: 24ch; margin: 0; }
+.about-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: var(--s-8) 0 0; } /* under the statement, clear of the pill at the foot of the screen */
+.about-pillars > div { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.about-pillars dt { font-weight: 500; font-size: var(--t-card); }
+.about-pillars dd { margin: var(--s-2) 0 0; color: var(--muted); max-width: 34ch; }
+
+/* 02 tools (pinned-chapters): the icons in the step titles, the frames on the lit violet ground */
+.about-tools .mo-pc__step h3 { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.about-tools .mo-pc__step h3 img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+.about-tools .mo-pc__visual--lit { background: radial-gradient(70% 80% at 50% 20%, rgb(99 86 229 / .45), transparent 70%), var(--ground-bg); }
+.about-tools .mo-pc__visual--lit > img { width: 88%; height: auto; max-height: 88%; object-fit: contain; aspect-ratio: auto;
+  border-radius: 12px; box-shadow: 0 24px 60px -20px rgb(5 4 20 / .8); }
+.about-tools.is-live .mo-pc__visual--lit > img { width: 82%; height: auto; }
+.about-tools .mo-pc__text > .link { justify-self: start; }
+.about-tag { padding: 2px 8px; border-radius: 999px; font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace);
+  color: #c6c1ff; background: rgb(99 86 229 / .22); letter-spacing: 0; }
+
+/* Synco's own app mock-up (public/assets/synco/mockup.css), 1440x900 scaled to the frame (--shot-k from About.tsx) */
+.synco-shot { position: relative; width: 92%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; flex: none;
+  box-shadow: 0 24px 60px -20px rgb(5 4 20 / .8); background: #121214; }
+.synco-shot__in { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(var(--shot-k, .4)); transform-origin: 0 0; }
+.about-tools.is-live .synco-shot { width: 86%; }
+
+/* 03 engagements: seven numbered rules, two columns */
+.about-rules { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-8); }
+.about-rules li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.about-rules h3 { margin: 0; font-size: var(--t-card); }
+.about-rules p { margin: var(--s-1) 0 0; color: var(--muted); }
+.about-rules .flow-n { padding-top: 5px; color: #8d84ff; }
+
+/* 04 team: Lyon set large */
+.about-team__grid { flex: 1 1 auto; align-content: center; }
+.about-city { margin: 0 0 var(--s-4); font: var(--display-weight) clamp(96px, 15vw, 240px)/.85 var(--font-display); letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #f4f4f8 10%, #6356e5 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.about-team h2 { font-size: var(--t-h2); max-width: 16ch; }
+.about-team__text { display: grid; gap: var(--s-6); align-content: end; }
+.about-team__text .t-lead { margin: 0; }
+.about-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.about-people li { display: flex; align-items: center; gap: var(--s-3); }
+.about-people__av { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #221d52; color: #c6c1ff; font-weight: 600; }
+.about-people b, .about-people small { display: block; }
+.about-people small { color: var(--muted); }
+.about-people a { color: inherit; }
+
+/* the pill at the foot of the screen */
+.flow-hud { position: fixed; z-index: 40; left: 50%; bottom: 20px; display: flex; align-items: center; gap: var(--s-4);
+  padding: 8px 10px 8px 18px; border-radius: 999px; background: rgb(15 13 36 / .82); border: 1px solid rgb(141 132 255 / .25);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgb(5 4 20 / .8);
+  transform: translate(-50%, 24px); opacity: 0; visibility: hidden;
+  transition: transform .5s var(--ease), opacity .4s var(--ease), visibility 0s linear .5s; }
+.flow-hud.is-shown { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .5s var(--ease), opacity .4s var(--ease); }
+.flow-hud__count { font: 500 13px/1 var(--font-mono, ui-monospace, monospace); color: var(--muted); white-space: nowrap; }
+.flow-hud__count b { color: #fff; font-weight: 500; }
+.flow-hud__label { min-width: 15ch; font-size: 14px; font-weight: 500; }
+.flow-hud__bar { display: flex; gap: 4px; }
+.flow-hud__bar button { all: unset; box-sizing: border-box; width: 36px; height: 44px; display: grid; align-items: center; cursor: pointer; }
+.flow-hud__bar i { display: block; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .16); transition: background .3s var(--ease), height .2s var(--ease); }
+.flow-hud__bar .is-past i { background: #6356e5; }
+.flow-hud__bar .is-on i { background: linear-gradient(90deg, #6356e5, #8d84ff); box-shadow: 0 0 10px rgb(141 132 255 / .7); }
+.flow-hud__bar button:hover i { height: 6px; }
+.flow-hud__bar button:focus-visible { outline: 2px solid #8d84ff; outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 1023px) {
+  .flow-step { --rail: 40px; }
+  .about-pillars, .about-rules { grid-template-columns: 1fr; }
+  .about-pillars { gap: var(--s-4); }
+  .about-team__grid > [class*="span-"] { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .flow-step { --rail: 32px; }
+  .flow-hud { bottom: 12px; gap: var(--s-3); padding-left: 14px; }
+  .flow-hud__label { display: none; }
+  .flow-hud__bar button { width: 28px; }
+  .about-people { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-node, .flow-hud, .flow-hud.is-shown { transition: none; }
+}
