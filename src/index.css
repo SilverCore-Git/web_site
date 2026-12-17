@@ -44,46 +44,6 @@
   main > .hero.hero--wide { min-height: 0; padding-bottom: var(--s-8, 48px); }
 }
 
-/* the hero's banner: Europe in dots, the Union in violet, France in white, links arriving at our servers.
-   The map fills the lit frame; the caption sits over the Atlantic on the left */
-.eu-map { display: block; }
-.eu-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.eu-map__dots { fill: none; stroke-linecap: round; stroke-width: .3; }
-.eu-map__dots--out { stroke: rgb(141 132 255 / .14); }
-.eu-map__dots--eu { stroke: rgb(141 132 255 / .75); }
-.eu-map__dots--fr { stroke: #fff; }
-.eu-map__line { fill: none; stroke: rgb(198 193 255 / .35); stroke-width: .08; }
-.eu-map__packet { fill: none; stroke: #fff; stroke-width: .2; stroke-linecap: round; stroke-dasharray: 3 100; stroke-dashoffset: 103; opacity: 0; }
-.eu-map__city { fill: #c6c1ff; }
-.eu-map__servers circle { fill: #fff; }
-.eu-map__ring { fill: none !important; stroke: #fff; stroke-width: .12; transform-box: fill-box; transform-origin: center; opacity: 0; }
-.eu-map__caption { position: absolute; z-index: 1; left: var(--s-7); top: var(--s-7); max-width: 400px; }
-.eu-map__title { margin: 0; font: var(--display-weight) clamp(24px, 2.3vw, 34px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: #fff; }
-.eu-map__live { margin: var(--s-3) 0 0; font-size: 16px; line-height: 1.5; color: #dcd9f5; max-width: 34ch; }
-.eu-map__legend { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: #b7b3d8; }
-.eu-map__legend li { display: flex; align-items: center; gap: 10px; }
-.eu-map__legend i { width: 9px; height: 9px; border-radius: 50%; }
-.eu-map__legend .is-fr { background: #fff; }
-.eu-map__legend .is-eu { background: #8d84ff; }
-@media (prefers-reduced-motion: no-preference) {
-  .eu-map__packet { animation: eu-packet 3.2s cubic-bezier(.45, 0, .55, 1) calc(var(--i, 0) * .41s + .8s) infinite; }
-  .eu-map__ring { animation: eu-ring 2.8s ease-out infinite; }
-  .eu-map__ring--late { animation-delay: 1.4s; }
-  @keyframes eu-packet { 0% { stroke-dashoffset: 103; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-  @keyframes eu-ring { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
-}
-@media (prefers-reduced-motion: reduce) { .eu-map__ring { opacity: .5; } }
-/* a tablet: the caption narrows and the map keeps the right two thirds */
-@media (max-width: 1023px) { .eu-map__caption { left: var(--s-5); top: var(--s-5); max-width: 24ch; } .eu-map__legend { display: none; } }
-/* a phone: the caption above, the map under it at its own height */
-@media (max-width: 639px) {
-  .eu-map__caption { position: relative; left: auto; top: auto; max-width: none; padding: 0 var(--s-5) var(--s-8); }
-  .eu-map__title { font-size: 22px; }
-  .eu-map__live { font-size: 15px; }
-  .eu-map__svg { position: relative; inset: auto; height: 270px; flex: none; }
-  .eu-map__dots { stroke-width: .36; }
-}
-
 /* the services: logo, name and state on one line, then one line and the link */
 .service-card__head { display: flex; align-items: center; gap: var(--s-3); }
 .service-card__head img { width: 40px; height: 40px; border-radius: var(--r-md); }

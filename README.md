@@ -33,11 +33,10 @@ src/
   seo.ts                usePageMeta : titre, description, URL canonique, JSON-LD par page
   kit.ts                charge le runtime du design system (public/assets/kit)
   transitions.ts        transitions de sortie et d'entrée entre les pages
-  components/           Layout (Navbar, Footer), ui, EuropeMap
+  components/           Layout (Navbar, Footer), ui, Engagements, QaRows, DotField
   pages/                Home, Services, Blog, BlogPost, FAQ, Contact, Legal, Privacy, NotFound
   services/blogService.ts  lecture et tri des articles
   data/Blog.json        les articles du blog
-  data/europeMap.ts     données de la carte du hero
 public/
   assets/kit/           design system (scripts lus une fois au chargement)
   assets/img/, logo/    images, couvertures du blog, logos
