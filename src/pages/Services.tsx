@@ -1,6 +1,6 @@
 import { usePageMeta } from '@/src/seo';
 import { SERVICES } from '@/src/constants';
-import { Check, PageHead } from '@/src/components/ui';
+import { Arrow, Check, PageHead } from '@/src/components/ui';
 
 export function Services() {
   usePageMeta({ title: 'Services : notes et transferts de fichiers chiffrés · Silvercore', description: 'Silvernote pour des notes chiffrées et partagées, Silvertransfert pour envoyer jusqu’à 10 Go chiffrés de bout en bout. Gratuits, vos données en Europe.', path: '/services' });
@@ -25,7 +25,7 @@ export function Services() {
                   {s.points.map((p) => <li key={p}><Check /><span>{p}</span></li>)}
                 </ul>
                 <div className="btn-row">
-                  <a className="btn btn--secondary" href={s.link}>{s.action}</a>
+                  <a className="btn btn--primary" href={s.link}>{s.action}<Arrow /></a>
                 </div>
               </div>
               <a className={`service-shot span-6 start-7${s.id === 'silvertransfert' ? ' service-shot--phone' : ''}`} href={s.link}>
