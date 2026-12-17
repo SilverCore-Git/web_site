@@ -26,6 +26,7 @@ export const SERVICES = [
     link: 'https://www.silvernote.fr',
     icon: '/assets/logo/snote/favicon.svg',
     preview: '/assets/img/mockup_mcbook_silvernote.png',
+    previewSize: [1866, 946],
     previewAlt: 'Silvernote ouvert sur un ordinateur portable, avec des notes classées par dossier',
   },
   {
@@ -42,6 +43,7 @@ export const SERVICES = [
     link: 'https://www.silvertransfert.fr',
     icon: '/assets/logo/stransfert/favicon.png',
     preview: '/assets/img/products/silvertransfert-phone.webp',
+    previewSize: [780, 1688],
     previewAlt: 'Silvertransfert sur un téléphone : trois fichiers prêts à partir, chiffrés de bout en bout et supprimés après 30 jours',
   },
 ];

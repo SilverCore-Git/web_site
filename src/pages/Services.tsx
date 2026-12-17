@@ -28,9 +28,10 @@ export function Services() {
                   <a className="btn btn--primary" href={s.link}>{s.action}<Arrow /></a>
                 </div>
               </div>
-              <a className={`service-shot span-6 start-7${s.id === 'silvertransfert' ? ' service-shot--phone' : ''}`} href={s.link}>
-                <img src={s.preview} alt={s.previewAlt} loading="lazy" />
-              </a>
+              {/* the picture shows the service; the button above is its one way in */}
+              <div className={`service-shot span-6 start-7${s.id === 'silvertransfert' ? ' service-shot--phone' : ''}`}>
+                <img src={s.preview} alt={s.previewAlt} width={s.previewSize[0]} height={s.previewSize[1]} loading="lazy" />
+              </div>
             </div>
           ))}
         </div>
