@@ -390,6 +390,13 @@ main > section#engagements.is-live > .wrap { position: sticky; top: 0; height: 1
 .contact-form .field :is(input, textarea):not([aria-invalid="true"]) { border-color: var(--control-edge); }
 .contact-form .field textarea { min-height: 180px; }
 .contact-form .field textarea::placeholder { color: var(--muted); }
+/* while the message is sent (system.js sets aria-busy and disables the button): a turning ring takes the
+   arrow's place, so the wait shows on the button itself, not only in the line under it */
+.contact-form .btn[aria-busy="true"] { cursor: progress; opacity: 1; }
+.contact-form .btn[aria-busy="true"] .m-arrow { display: none; }
+.contact-form .btn[aria-busy="true"]::after { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(1turn); } }
 .contact-form__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
 .topics { margin: 0; padding: 0; border: 0; min-width: 0; }
 .topics legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--t-small); font-weight: 500; }
