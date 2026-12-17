@@ -10,7 +10,9 @@ export function Privacy() {
       <div className="wrap">
         <div className="grid grid--top">
           <div className="span-5">
-            <PageHead id="privacy-h" title="Politique de confidentialité" lead="Dernière mise à jour : 9 décembre 2026" />
+            <PageHead id="privacy-h" title="Politique de confidentialité">
+              <p className="page-head__date">Dernière mise à jour : <time dateTime="2026-12-09">9 décembre 2026</time></p>
+            </PageHead>
           </div>
           <div className="span-6 start-7 legal">
             <h2>1. Qui est responsable</h2>

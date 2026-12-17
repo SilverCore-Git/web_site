@@ -9,7 +9,9 @@ export function Legal() {
       <div className="wrap">
         <div className="grid grid--top">
           <div className="span-5">
-            <PageHead id="legal-h" title="Mentions légales" lead="Dernière mise à jour : 9 décembre 2026" />
+            <PageHead id="legal-h" title="Mentions légales">
+              <p className="page-head__date">Dernière mise à jour : <time dateTime="2026-12-09">9 décembre 2026</time></p>
+            </PageHead>
           </div>
           <div className="span-6 start-7 legal">
             <h2>1. Éditeur du site</h2>

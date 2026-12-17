@@ -423,6 +423,8 @@ main > section#engagements.is-live > .wrap { position: sticky; top: 0; height: 1
   .topics__row { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* the legal pages' date: a small grey line under the title, not a lead */
+.page-head__date { margin: var(--s-4) 0 0; font-size: var(--t-small); color: var(--muted); }
 .legal h2 { font-size: var(--t-h3); margin: var(--s-8) 0 var(--s-4); }
 .legal h2:first-child { margin-top: 0; }
 .legal p, .legal ul { margin: 0 0 var(--s-4); }
