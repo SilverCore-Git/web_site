@@ -47,10 +47,11 @@
   background: var(--violet-300); box-shadow: 0 0 10px color-mix(in srgb, var(--violet-300) 80%, transparent); opacity: 0; }
 .dot-field i.is-white { background: var(--p-ink); box-shadow: 0 0 10px color-mix(in srgb, var(--p-ink) 70%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
-  .dot-field i { animation: dot-led var(--t) ease-in-out var(--d) infinite; }
+  .dot-field i { opacity: var(--o); animation: dot-on .9s ease-out var(--d) backwards; }
 }
-@media (prefers-reduced-motion: reduce) { .dot-field i { opacity: .5; } }
-@keyframes dot-led { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dot-field i { opacity: var(--o); } }
+/* the LEDs light once, within the first 4 seconds, then stay on: nothing blinks for good (WCAG 2.2.2) */
+@keyframes dot-on { from { opacity: 0; } }
 /* a phone: the kit keeps every hero at least one screen tall, which left an empty band under the
    buttons (the facts are hidden there). This hero takes its content's height instead, with the same
    space under it as above the next section's heading */
