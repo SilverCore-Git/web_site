@@ -3,10 +3,10 @@ import { STATUS_URL } from '@/src/constants';
 import { Arrow } from '@/src/components/ui';
 
 /* ENGAGEMENTS as a charter that the scroll walks through (the skill's pinned-chapters, adapted to
-   seven rules): on a screen tall enough (640px from 1024px wide, 560px below), the section is HOLD + 1 screens tall, its
+   seven rules): on a computer screen tall enough (1024px wide, 640px tall), the section is HOLD + 1 screens tall, its
    .wrap sticks to the top, and each slice of the scroll opens the next rule while the picture on the
    right changes to that rule's drawn schematic. A click or the arrow keys scroll to a rule, so the
-   scrollbar and the open rule always agree. On a short screen or under reduced motion nothing is
+   scrollbar and the open rule always agree. On a phone, a tablet, a short screen or under reduced motion nothing is
    pinned: a click opens a rule and its picture shows under it.
 
    Each schematic is inline SVG animated in CSS (index.css, "sk-"). Every element's resting style is
@@ -289,9 +289,9 @@ export function Engagements() {
     const wide = matchMedia('(min-width: 1024px)');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let t = 0;
-    // pinned on every width now: a wide screen shows the list beside the picture, a phone or a tablet
-    // shows only the open rule over its picture; a screen too short for either stays at rest
-    const sync = () => setLive(!reduce.matches && innerHeight >= (wide.matches ? 640 : 560));
+    // pinned only on a computer (the list beside the picture): on a phone or a tablet the section held
+    // four screens of scroll for one rule at a time, so there it stays at rest, every rule a tap away
+    const sync = () => setLive(!reduce.matches && wide.matches && innerHeight >= 640);
     const onResize = () => { clearTimeout(t); t = window.setTimeout(sync, 120); };
     sync();
     addEventListener('resize', onResize);

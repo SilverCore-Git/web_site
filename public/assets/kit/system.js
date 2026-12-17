@@ -78,6 +78,8 @@ function nav() {
   const setOpen = open => {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
+    // the open sheet covers the page: what lies under it leaves the focus order and the screen reader
+    document.querySelectorAll('main, footer').forEach(el => { el.inert = open; });
     if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));

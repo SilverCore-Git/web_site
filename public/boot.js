@@ -8,9 +8,9 @@
   setTimeout(function () { html.classList.add('mo-safe'); }, 2500);
   // the page is prerendered: keep it hidden until React has set its entrance (src/App.tsx removes the
   // class), so it does not show, vanish and rise. Reduced motion has no entrance: shown at once.
-  // Whatever fails, it shows after 2.5 s.
+  // Whatever fails (a slow or broken script), it shows after 0.8 s: never a long blank page.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     html.classList.add('is-booting');
-    setTimeout(function () { html.classList.remove('is-booting'); }, 2500);
+    setTimeout(function () { html.classList.remove('is-booting'); }, 800);
   }
 })();
