@@ -61,7 +61,6 @@ export function Navbar() {
           ))}
         </nav>
         <div className="nav__actions">
-          <a className="nav__link" href={STATUS_URL}>Statut</a>
           <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
