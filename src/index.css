@@ -362,7 +362,7 @@ main > section#engagements.is-live > .wrap { position: sticky; top: 0; height: 1
 /* ------------------------------------------------ contact: the ways to reach us, the form in a card */
 .contact__cols { margin-top: var(--s-9); row-gap: var(--s-8); }
 .contact-ways { display: grid; gap: var(--s-7); align-content: start; }
-.contact-ways__h { margin: 0 0 var(--s-2); font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); }
+.contact-ways__h { margin: 0 0 var(--s-2); font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--ink); }
 .contact-ways ul { list-style: none; margin: 0; padding: 0; }
 .contact-ways li { display: grid; gap: 2px; padding-block: var(--s-4); border-top: 1px solid var(--line); }
 .contact-ways li:last-child { border-bottom: 1px solid var(--line); }
@@ -477,7 +477,7 @@ a:hover > .post-pic img, a:focus-visible > .post-pic img { transform: scale(1.04
 .post-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .post-main { grid-column: 4 / span 8; min-width: 0; }
 .post-toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--nav) + var(--s-6)); padding-right: var(--s-5); }
-.post-toc__h { margin: 0 0 var(--s-4); font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); }
+.post-toc__h { margin: 0 0 var(--s-4); font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--ink); }
 .post-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
 .post-toc a { display: block; padding: var(--s-2) 0 var(--s-2) var(--s-4); border-radius: 0 var(--r-sm) var(--r-sm) 0;
   font-size: var(--t-small); line-height: 1.4; color: var(--muted); text-decoration: none;
@@ -544,7 +544,8 @@ main > section.post-next { margin-top: var(--s-10, 128px); }
 
 /* /faq: one group per subject, its name over its rows */
 .qa-group { margin-top: var(--s-9, 64px); }
-.qa-group__label { margin: 0 0 var(--s-4); color: var(--muted); }
+/* a group's name reads above its questions: the h3 size (24/28), over the 20px questions, more space above than below */
+.qa-group__label { margin: 0 0 var(--s-5); font-size: var(--t-h3); color: var(--ink); }
 
 
 /* the close: on a computer its line stands on one line (the kit caps the head at 760px and the line at

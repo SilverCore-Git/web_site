@@ -17,7 +17,7 @@ export function FAQ() {
           const start = FAQS.indexOf(items[0]) + 1;
           return (
             <div className="qa-group" key={g}>
-              <h2 className="t-label qa-group__label">{g}</h2>
+              <h2 className="qa-group__label">{g}</h2>
               <QaRows items={items} start={start} />
             </div>
           );
