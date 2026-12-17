@@ -56,6 +56,9 @@
    space under it as above the next section's heading */
 @media (max-width: 639px) {
   main > .hero.hero--wide { min-height: 0; padding-bottom: var(--s-8, 48px); }
+  /* the kit hides the four facts on a phone; here they are the strongest reasons to trust the page, so they
+     stay, two by two under the buttons (after the first screen's button on a short phone, never before it) */
+  main > .hero--statement.hero--wide .hero__facts { display: grid; margin-top: var(--s-7); row-gap: var(--s-4); }
 }
 
 /* the services: logo, name and state on one line, then one line and the link */
