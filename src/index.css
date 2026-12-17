@@ -155,9 +155,9 @@
 .eng-nav { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-5); }
 .eng-nav__count { min-width: 5.5ch; font-family: var(--font-text); font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
 .eng-nav__count b { color: var(--ink); font-weight: 500; }
-.eng-nav__arrow { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); cursor: pointer;
+.eng-nav__arrow { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); cursor: pointer;
   color: var(--ink); transition: color var(--dur, .2s) var(--ease, ease), background var(--dur, .2s) var(--ease, ease); }
-.eng-nav__arrow svg { width: 13px; height: 13px; }
+.eng-nav__arrow svg { width: 14px; height: 14px; }
 .eng-nav__arrow--prev svg { transform: scaleX(-1); }
 .eng-nav__arrow:hover:not(:disabled) { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
 .eng-nav__arrow:focus-visible, .eng-nav__seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -203,7 +203,6 @@
 @media (hover: none) { .eng-nav__seg::after, .eng-nav__arrow[data-tip]::after { display: none; } }
 @media (max-width: 639px) {
   .eng-nav { gap: var(--s-2); }
-  .eng-nav__arrow { width: 40px; height: 40px; }
   /* seven segments in ~120px are 13px targets: on a phone the count and the two arrows do the job */
   .eng-nav__bar { display: none; }
   .eng-nav__count { margin-right: auto; }
