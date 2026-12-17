@@ -25,7 +25,7 @@ export const SERVICES = [
     action: 'Essayer Silvernote',
     link: 'https://www.silvernote.fr',
     icon: '/assets/logo/snote/favicon.svg',
-    preview: '/assets/img/mockup_mcbook_silvernote.png',
+    preview: '/assets/img/products/silvernote-mockup.webp',
     previewSize: [1866, 946],
     previewAlt: 'Silvernote ouvert sur un ordinateur portable, avec des notes classées par dossier',
   },
