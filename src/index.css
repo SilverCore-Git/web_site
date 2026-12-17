@@ -12,7 +12,7 @@
 
 /* the type: the kit's scale (system.css) and one size above it, the display line of the home page's
    hero and statement. Every size on the page is one of these; the reading text of an article is the lead */
-:root { --t-display: clamp(42px, 6.6vw, 112px); }
+:root { --t-display: clamp(2.625rem, 6.6vw, 7rem); }
 
 /* the lit ground behind UI, in the Silvercore violet (replaces the kit sand/sky/sage grounds on this dark page) */
 /* the brand's colours, named once: the violet in four steps, the deep shade under floating pictures,
