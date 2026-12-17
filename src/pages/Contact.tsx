@@ -85,6 +85,7 @@ export function Contact() {
 
             <div className="card span-7 start-6 contact-card">
               <h2 className="contact-card__h">Votre message</h2>
+              <p className="contact-form__required">Tous les champs sont obligatoires.</p>
               <form
                 ref={form}
                 className="form contact-form"
