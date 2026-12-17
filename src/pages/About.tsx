@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { usePageMeta } from '@/src/seo';
-import { SERVICES, STATUS_URL } from '@/src/constants';
+import { SERVICES } from '@/src/constants';
 import { Arrow } from '@/src/components/ui';
 import mockup from '@/src/data/synco-mockup.html?raw';
 
@@ -170,8 +170,7 @@ const Steps = memo(function Steps() {
                 </ul>
               )}
               <div className="btn-row">
-                <a className="btn btn--primary" href="/contact">Parler de votre projet<Arrow /></a>
-                <a className="btn btn--secondary" href={STATUS_URL}>Voir l’état des services</a>
+                <a className="btn btn--primary" href="/contact">Nous écrire<Arrow /></a>
               </div>
             </div>
           </div>
@@ -261,8 +260,7 @@ function AboutHero() {
               cloud américain. Qui nous sommes, en quatre étapes.
             </p>
             <div className="btn-row">
-              <a className="btn btn--primary" href="#mission">Commencer le parcours<Arrow /></a>
-              <a className="btn btn--secondary" href="/contact">Nous écrire</a>
+              <a className="btn btn--primary" href="/contact">Nous écrire<Arrow /></a>
             </div>
           </div>
           <div className="about-route" ref={route}>
