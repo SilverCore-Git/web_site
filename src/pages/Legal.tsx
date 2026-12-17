@@ -15,7 +15,7 @@ export function Legal() {
             <h2>1. Éditeur du site</h2>
             <p>Silvercore, organisation sans structure juridique actuellement déclarée, basée à Lyon (France).</p>
             <p>Directeur de la publication : Félix Cornudet</p>
-            <p>Email : <a href="mailto:contact@silvercore.fr">contact@silvercore.fr</a></p>
+            <p>E-mail : <a href="mailto:contact@silvercore.fr">contact@silvercore.fr</a></p>
 
             <h2>2. Hébergeur</h2>
             <p>Le site est hébergé par Silvercore, sur ses propres serveurs.</p>
@@ -39,7 +39,7 @@ export function Legal() {
 
             <h2>6. Contact</h2>
             <ul>
-              <li>Email : <a href="mailto:contact@silvercore.fr">contact@silvercore.fr</a></li>
+              <li>E-mail : <a href="mailto:contact@silvercore.fr">contact@silvercore.fr</a></li>
               <li>Discord : <a href={SOCIALS.discordSupport}>serveur support</a></li>
               <li>Discord : <a href={SOCIALS.discord}>serveur général</a></li>
             </ul>

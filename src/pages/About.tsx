@@ -98,7 +98,7 @@ const Steps = memo(function Steps() {
         <div className="wrap mo-pc__grid">
           <div className="mo-pc__text">
             <Head n={1} />
-            <h2 id="outils-h">Trois outils pour travailler sans céder vos données</h2>
+            <h2 id="outils-h">Deux outils, un troisième en route, pour travailler sans céder vos données</h2>
             <ol className="mo-pc__steps">
               <li className="mo-pc__step">
                 <h3><img src={note.icon} alt="" width="24" height="24" />Silvernote</h3>
