@@ -4,8 +4,6 @@ import { BrowserRouter } from 'react-router-dom';
 import App, { loadBlogPost, isPostPath } from './App.tsx';
 import '@fontsource-variable/funnel-display';
 import '@fontsource-variable/funnel-sans';
-import '@fontsource/dm-mono/400.css';
-import '@fontsource/dm-mono/500.css';
 import './index.css';
 
 const root = document.getElementById('root')!;

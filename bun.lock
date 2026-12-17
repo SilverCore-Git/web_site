@@ -7,7 +7,6 @@
       "dependencies": {
         "@fontsource-variable/funnel-display": "^5.3.1",
         "@fontsource-variable/funnel-sans": "^5.3.1",
-        "@fontsource/dm-mono": "^5.3.1",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
         "react-markdown": "^10.1.0",
@@ -116,8 +115,6 @@
     "@fontsource-variable/funnel-display": ["@fontsource-variable/funnel-display@5.3.1", "", {}, "sha512-u5GTyNMjwzSlx4257sVfzeZY+nbiSJAYrGLtYVWJVaQMwwn3kQyF4HEPtXBlkMjyA1sNI41KI+csJDUfuRWWuA=="],
 
     "@fontsource-variable/funnel-sans": ["@fontsource-variable/funnel-sans@5.3.1", "", {}, "sha512-7LFRRfP7oJc16Z78xmHuDRD4Q3NmgZhKC+JfVnb/QvsGrWiqEjFsSQiqjTpBn/29BOyd0m1EzxZfKWkTRJ2wMQ=="],
-
-    "@fontsource/dm-mono": ["@fontsource/dm-mono@5.3.1", "", {}, "sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 

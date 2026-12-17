@@ -19,6 +19,9 @@
    and the two materials of the drawn devices. Nothing below writes a colour by hand. */
 :root { --violet-900: #221d52; --violet-500: #6356e5; --violet-300: #8d84ff; --violet-200: #c6c1ff;
   --shade: rgb(5 4 20 / .8); --shade-soft: rgb(5 4 20 / .35); --device-edge: #1b1b22; --synco-bg: #121214; }
+/* the numbers beside the rules, the questions and the steps: the text face with even figures (no third font);
+   code keeps the system's monospace */
+.eng-rule__n, .eng-nav__count, .qa__n, .flow-head, .flow-n, .about-tag, .flow-hud__count { font-variant-numeric: tabular-nums; }
 /* two speeds: the kit's --dur (180ms) for a control's answer, --dur-move for a panel or a picture that moves.
    The schematics and the About page's entrance are told once, at their own pace, and keep theirs */
 :root { --dur-move: 320ms; }
@@ -121,7 +124,7 @@
 }
 .eng-rule button:hover, .eng-rule.is-on button { color: var(--ink); }
 .eng-rule button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
-.eng-rule__n { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.02em;
+.eng-rule__n { font-family: var(--font-text); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.02em;
   color: var(--muted); transition: color var(--dur, .2s) var(--ease, ease); }
 .eng-rule.is-on .eng-rule__n { color: var(--ground-accent); }
 .eng-rule.is-past .eng-rule__n { color: color-mix(in oklab, var(--ground-accent) 55%, var(--muted)); }
@@ -147,7 +150,7 @@
    fills while it is read; a spark rides the end of the fill. Each segment goes to its rule, and on
    hover names it above the rail. */
 .eng-nav { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-5); }
-.eng-nav__count { min-width: 5.5ch; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.eng-nav__count { min-width: 5.5ch; font-family: var(--font-text); font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
 .eng-nav__count b { color: var(--ink); font-weight: 500; }
 .eng-nav__arrow { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); cursor: pointer;
   color: var(--ink); transition: color var(--dur, .2s) var(--ease, ease), background var(--dur, .2s) var(--ease, ease); }
@@ -530,7 +533,7 @@ main > section.post-next { margin-top: var(--s-10, 128px); }
 .qa { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
 .qa__row { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-3); row-gap: var(--s-2);
   padding: var(--s-5) 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
-.qa__n { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--t-label); line-height: 28px; color: var(--ground-accent); }
+.qa__n { font-family: var(--font-text); font-size: var(--t-label); line-height: 28px; color: var(--ground-accent); }
 .qa__q { margin: 0; font-family: var(--font-text, inherit); font-size: var(--t-card, 20px); line-height: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
 .qa__a { grid-column: 2; margin: 0; max-width: 60ch; font-size: var(--t-body); line-height: 24px; color: color-mix(in oklab, var(--ink) 84%, var(--bg)); text-wrap: pretty; }
 .qa__a a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-underline-offset: 3px; }
@@ -656,8 +659,8 @@ main > section[id] { scroll-margin-top: calc(-1 * (var(--nav) + var(--s-4))); }
   box-shadow: var(--glow-soft); }
 
 .flow-head { position: relative; display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-5);
-  font: 500 var(--t-label)/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.flow-n { font: 500 var(--t-label)/1.4 var(--font-mono, ui-monospace, monospace); color: var(--muted); transition: color var(--dur-move) var(--ease); }
+  font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.flow-n { font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); transition: color var(--dur-move) var(--ease); }
 .flow-node { position: absolute; left: calc(-1 * var(--rail)); top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%;
   background: var(--bg); border: 2px solid var(--line-strong); box-sizing: border-box; z-index: 2;
   transition: background var(--dur-move) var(--ease), border-color var(--dur-move) var(--ease), box-shadow var(--dur-move) var(--ease), transform var(--dur-move) var(--ease); }
@@ -681,7 +684,7 @@ main > section[id] { scroll-margin-top: calc(-1 * (var(--nav) + var(--s-4))); }
   border-radius: var(--r-md); box-shadow: var(--shadow-float); }
 .about-tools.is-live .mo-pc__visual--lit > img { width: 82%; height: auto; }
 .about-tools .mo-pc__text > .link { justify-self: start; }
-.about-tag { padding: 2px 8px; border-radius: 999px; font: 500 var(--t-label)/1.4 var(--font-mono, ui-monospace, monospace);
+.about-tag { padding: 2px 8px; border-radius: 999px; font: 500 var(--t-label)/1.4 var(--font-text);
   color: var(--violet-200); background: color-mix(in srgb, var(--violet-500) 22%, transparent); letter-spacing: 0; }
 
 /* Synco's own app mock-up (public/assets/synco/mockup.css), 1440x900 scaled to the frame (--shot-k from About.tsx) */
@@ -719,7 +722,7 @@ main > section[id] { scroll-margin-top: calc(-1 * (var(--nav) + var(--s-4))); }
   transform: translate(-50%, 24px); opacity: 0; visibility: hidden;
   transition: transform var(--dur-move) var(--ease), opacity var(--dur-move) var(--ease), visibility 0s linear var(--dur-move); }
 .flow-hud.is-shown { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform var(--dur-move) var(--ease), opacity var(--dur-move) var(--ease); }
-.flow-hud__count { font: 500 var(--t-label)/1 var(--font-mono, ui-monospace, monospace); color: var(--muted); white-space: nowrap; }
+.flow-hud__count { font: 500 var(--t-label)/1 var(--font-text); color: var(--muted); white-space: nowrap; }
 .flow-hud__count b { color: var(--p-ink); font-weight: 500; }
 .flow-hud__label { min-width: 15ch; font-size: var(--t-small); font-weight: 500; }
 .flow-hud__bar { display: flex; gap: 4px; }
