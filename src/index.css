@@ -204,7 +204,9 @@
 @media (max-width: 639px) {
   .eng-nav { gap: var(--s-2); }
   .eng-nav__arrow { width: 40px; height: 40px; }
-  .eng-nav__bar { gap: 4px; }
+  /* seven segments in ~120px are 13px targets: on a phone the count and the two arrows do the job */
+  .eng-nav__bar { display: none; }
+  .eng-nav__count { margin-right: auto; }
 }
 .eng-vis__case a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-underline-offset: 3px; }
 .eng-vis__case a:hover { color: var(--ground-accent); }
