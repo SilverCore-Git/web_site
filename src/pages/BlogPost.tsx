@@ -160,6 +160,15 @@ function Article({ post, next, sections }: {
               </nav>
             )}
             <div className="post-main">
+              {/* a phone and a tablet: the same contents, folded at the top of the text */}
+              {sections.length > 1 && (
+                <details className="post-toc-mobile">
+                  <summary>Dans cet article</summary>
+                  <ol>
+                    {sections.map((x) => <li key={x.id}><a href={`#${x.id}`}>{fr(x.title)}</a></li>)}
+                  </ol>
+                </details>
+              )}
               <div className="prose post-body">
                 <Markdown remarkPlugins={[remarkGfm]} components={{ h2: heading('h2'), h3: heading('h3') }}>{fr(post.content)}</Markdown>
               </div>
