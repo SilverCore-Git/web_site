@@ -99,7 +99,7 @@ export function BlogPost() {
         <div className="wrap stack-5">
           <h1 id="post-h">Article introuvable</h1>
           <p className="t-lead muted">Cet article n’existe pas ou a été déplacé.</p>
-          <a className="link" href="/blog">Voir tous les articles</a>
+          <a className="link" href="/blog">Tous les articles</a>
         </div>
       </section>
     );
@@ -171,7 +171,7 @@ function Article({ post, next, sections }: {
                   , publié le {formatDate(post.date)}{updated && <>, mis à jour le {formatDate(updated)}</>}.
                 </p>
                 <div className="post-end__links">
-                  <a className="btn btn--secondary" href="/contact">Une question ? Écrivez-nous</a>
+                  <a className="btn btn--secondary" href="/contact">Nous écrire</a>
                   <a className="link" href="/blog">Tous les articles</a>
                 </div>
               </footer>
@@ -185,7 +185,7 @@ function Article({ post, next, sections }: {
           <div className="wrap">
             <div className="section-head section-head--split">
               <h2 id="next-h">À lire ensuite. <span className="muted">Les derniers articles du blog.</span></h2>
-              <a className="link" href="/blog">Voir tous les articles</a>
+              <a className="link" href="/blog">Tous les articles</a>
             </div>
             <ul className="post-rows post-rows--home">
               {next.map((p) => (

@@ -14,7 +14,7 @@ export function NotFound() {
         <ul className="notfound__links">
           <li><a className="link" href="/">L’accueil de Silvercore</a></li>
           {SERVICES.map((s) => <li key={s.id}><a className="link" href={s.link}>{s.name}</a></li>)}
-          <li><a className="link" href="/blog">Le blog</a></li>
+          <li><a className="link" href="/blog">Tous les articles</a></li>
           <li><a className="link" href="/contact">Nous écrire</a></li>
         </ul>
       </div>

@@ -120,7 +120,7 @@ const Steps = memo(function Steps() {
                 <figure className="mo-pc__visual mo-pc__visual--lit"><SyncoShot /></figure>
               </li>
             </ol>
-            <a className="link" href="/services">Comparer nos services</a>
+            <a className="link" href="/services">Voir nos services</a>
           </div>
           <div className="mo-pc__visuals frame"></div>
         </div>

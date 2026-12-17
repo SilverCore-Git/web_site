@@ -10,7 +10,7 @@ export function FAQ() {
       <div className="wrap">
         <div className="stack-4">
           <PageHead id="faq-h" title="Questions fréquentes" lead="Sur Silvercore, nos services et ce que nous faisons de vos données." />
-          <a className="link" href="/contact">Poser une autre question</a>
+          <a className="link" href="/contact">Nous écrire</a>
         </div>
         {FAQ_GROUPS.map((g) => {
           const items = FAQS.filter((f) => f.group === g);

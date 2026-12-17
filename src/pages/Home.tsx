@@ -47,7 +47,7 @@ export function Home() {
         <div className="wrap">
           <div className="section-head section-head--split">
             <h2 id="services-h">Nos services. <span className="muted">Gratuits pour l’essentiel.</span></h2>
-            <a className="link" href={MAIN_ACTION.href}>Comparer les deux services</a>
+            <a className="link" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
           </div>
           <div className="grid fill">
             <article className="card card--row card--open span-6 service-card">
@@ -91,7 +91,7 @@ export function Home() {
         <div className="wrap">
           <div className="section-head section-head--split">
             <h2 id="blog-h">Le blog. <span className="muted">Vie privée, chiffrement, hébergement.</span></h2>
-            <a className="link" href="/blog">Voir tous les articles</a>
+            <a className="link" href="/blog">Tous les articles</a>
           </div>
           <ul className="post-rows post-rows--home">
             {posts.map((post) => (
@@ -120,7 +120,7 @@ export function Home() {
             <h2 id="questions-h">Questions. <span className="muted">Ce qu’on nous demande le plus.</span></h2>
             <div className="qa-links">
               <a className="link" href="/faq">Lire toutes les réponses</a>
-              <a className="link" href="/contact">Écrire au support</a>
+              <a className="link" href="/contact">Nous écrire</a>
             </div>
           </div>
           <QaRows items={FAQS.filter((f) => f.home)} />

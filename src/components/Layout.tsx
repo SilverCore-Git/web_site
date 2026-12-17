@@ -111,7 +111,7 @@ export function Footer() {
             <div className="span-2 footer__col">
               <h3>Contact</h3>
               <ul>
-                <li><a href="/contact">Formulaire</a></li>
+                <li><a href="/contact">Nous écrire</a></li>
                 <li><a href={SOCIALS.discord}>Discord</a></li>
                 <li><a href={SOCIALS.discordSupport}>Discord support</a></li>
               </ul>
