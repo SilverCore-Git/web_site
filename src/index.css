@@ -473,6 +473,8 @@ a:hover > .post-pic img, a:focus-visible > .post-pic img { transform: scale(1.04
 @media (max-width: 1023px) { .post-rows--home { grid-template-columns: 1fr; } .post-rows--home .post-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; } }
 .post-credits { margin: var(--s-9) 0 0; font-size: 13px; color: var(--muted); }
 .post-credits a { color: inherit; }
+/* links inside small grey lines: the colour of the words around them, so the underline says they are links */
+.contact-form__note a, .post-credits a, .post-cover figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* an article: the head as on every page, the cover across the page, then the contents (left, held in
    view, the section being read marked) and the text (right, at a reading measure), a signed close */
